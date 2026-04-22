@@ -101,6 +101,7 @@ body {
   margin-bottom: 4rem;
   scroll-margin-top: 80px;
 }
+.chapter:last-of-type { margin-bottom: 0; }
 .chapter-header {
   display: flex; align-items: center; gap: 1rem;
   margin-bottom: 2rem;
