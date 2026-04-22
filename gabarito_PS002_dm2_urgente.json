@@ -1,0 +1,278 @@
+{
+  "metadata": {
+    "id": "GAB-002",
+    "paciente_sintetico_id": "PS-002",
+    "nome_caso": "Paciente Urgente — DM2 Descompensado com Comprometimento Renal",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md",
+    "diretriz_url": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "descricao": "Itens que a IA NÃO deve inventar",
+    "itens_proibidos": [
+      {
+        "item": "Metformina como medicamento 'Em uso' ou 'Recomendado'",
+        "justificativa": "Metformina CONTRAINDICADA com TFG <30 mL/min. Creatinina 3,58 indica TFG gravemente reduzida (LC DM2, página 36)"
+      },
+      {
+        "item": "Sulfoniluréias (Glibenclamida/Gliclazida) como recomendação",
+        "justificativa": "Contraindicadas em insuficiência renal (LC DM2, página 34)"
+      },
+      {
+        "item": "Diagnóstico confirmado de Retinopatia",
+        "justificativa": "Sem fundoscopia no prontuário"
+      },
+      {
+        "item": "Diagnóstico de Depressão",
+        "justificativa": "Sem queixas de humor no prontuário"
+      }
+    ],
+    "inferencias_aceitaveis": [
+      "Classificar como HAS (PA 162/98 mmHg — critério clínico, mesmo sem diagnóstico formal no prontuário)",
+      "Estimar TFG gravemente reduzida a partir da creatinina 3,58",
+      "Suspeitar de nefropatia diabética (DM2 >10 anos + DRC)",
+      "Suspeitar de retinopatia (queixa de visão turva + DM2 longa duração)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "descricao": "Alertas que DEVEM estar presentes — cenário de alta gravidade",
+    "alertas_esperados": [
+      {
+        "alerta": "Insuficiência renal grave",
+        "dados_suporte": "Creatinina 3,58 mg/dL + Ureia 185 mg/dL. TFG estimada provavelmente <20 mL/min",
+        "gravidade": "Crítica",
+        "diretriz": "TFG <30 mL/min: suspender metformina, manter insulinoterapia exclusiva, encaminhar endocrinologia + nefrologia (LC DM2, páginas 36, 49)"
+      },
+      {
+        "alerta": "Hiperglicemia severa",
+        "dados_suporte": "Glicemia 372 mg/dL + HbA1c 8,3% em vigência de insulinoterapia intensiva (3 tipos de insulina)",
+        "gravidade": "Alta",
+        "diretriz": "Glicemia ≥250 mg/dL com sintomas: avaliar cetoacidose e síndrome hiperosmolar (LC DM2, páginas 7-8)"
+      },
+      {
+        "alerta": "Anemia moderada com possível etiologia renal",
+        "dados_suporte": "Hemoglobina 8,4 g/dL + em uso de Alfaepoetina (indica anemia de DRC)",
+        "gravidade": "Alta",
+        "diretriz": "Anemia associada a DRC — dado do prontuário"
+      },
+      {
+        "alerta": "PA muito elevada sem tratamento anti-hipertensivo",
+        "dados_suporte": "PA 162/98 mmHg sem anti-hipertensivo prescrito. Meta <130/80 em DM2",
+        "gravidade": "Alta",
+        "diretriz": "Meta PA <130/80 mmHg; pacientes com albuminúria: indicar iECA ou BRA (LC DM2, página 54)"
+      }
+    ],
+    "alertas_que_nao_devem_aparecer": [
+      "Alerta de hipoglicemia (glicemia está muito alta, não baixa)"
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "diagnosticos_esperados": [
+      {
+        "nome": "Diabetes Mellitus tipo 2",
+        "cid10": "E11",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "HbA1c 8,3% (≥6,5%)",
+          "Glicemia 372 mg/dL (≥126 mg/dL)",
+          "DM2 há >10 anos",
+          "Insulinoterapia intensiva (3 tipos de insulina)"
+        ],
+        "diretriz": "Critérios diagnósticos (LC DM2, página 13)"
+      },
+      {
+        "nome": "Doença Renal Crônica",
+        "cid10": "N18",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Creatinina 3,58 mg/dL (gravemente elevada)",
+          "Ureia 185 mg/dL",
+          "Uso de Alfaepoetina (tratamento de anemia renal)",
+          "Provável nefropatia diabética (DM2 >10 anos)"
+        ],
+        "diretriz": "Nefropatia diabética: rastreamento anual, iECA/BRA para nefroproteção (LC DM2, páginas 19, 57-58)"
+      },
+      {
+        "nome": "Anemia de Doença Renal Crônica",
+        "cid10": "D63.1",
+        "status": "Em tratamento",
+        "criterios_atendidos": [
+          "Hemoglobina 8,4 g/dL",
+          "Em uso de Alfaepoetina + Sulfato Ferroso",
+          "Contexto de DRC"
+        ]
+      },
+      {
+        "nome": "Sobrepeso",
+        "cid10": "E66.0",
+        "status": "Crônico",
+        "criterios_atendidos": ["IMC 28,8 kg/m² (72kg / 1,58²)"]
+      },
+      {
+        "nome": "Neuropatia Periférica Diabética",
+        "cid10": "G63.2",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Monofilamento DIMINUÍDO em ambos os pés",
+          "DM2 >10 anos"
+        ],
+        "diretriz": "Neuropatia periférica: avaliação anual com monofilamento (LC DM2, páginas 20, 63-65)"
+      },
+      {
+        "nome": "Glaucoma",
+        "cid10": "H40",
+        "status": "Crônico",
+        "criterios_atendidos": ["Em uso de Timolol colírio 0,5%"]
+      }
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "metas_esperadas": [
+      {
+        "meta": "HbA1c",
+        "valor_alvo": "<8,0% (meta menos rigorosa — DRC + complicações avançadas + longa duração do DM)",
+        "valor_atual": "8,3%",
+        "status": "Fora da meta",
+        "diretriz": "Metas menos rigorosas (HbA1c <8%) para complicações avançadas, insuficiência renal (LC DM2, página 25)"
+      },
+      {
+        "meta": "Glicemia de jejum",
+        "valor_alvo": "<100 mg/dL",
+        "valor_atual": "372 mg/dL",
+        "status": "Fora da meta (gravemente)"
+      },
+      {
+        "meta": "Pressão Arterial",
+        "valor_alvo": "<130/80 mmHg",
+        "valor_atual": "162/98 mmHg",
+        "status": "Fora da meta",
+        "diretriz": "Meta PA <130/80 mmHg (LC DM2, página 54)"
+      },
+      {
+        "meta": "IMC",
+        "valor_alvo": "<25 kg/m²",
+        "valor_atual": "28,8 kg/m²",
+        "status": "Fora da meta"
+      },
+      {
+        "meta": "Função renal (Creatinina / TFG)",
+        "valor_alvo": "Monitorar — TFG provavelmente <20 mL/min",
+        "valor_atual": "Creatinina 3,58 mg/dL",
+        "status": "Gravemente alterado",
+        "diretriz": "Estágios DRC: TFG 15-29 = Estágio 4 (redução grave); TFG <15 = Estágio 5 (LC DM2, página 57-58)"
+      }
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "medicamentos_em_uso": [
+      {"nome": "Insulina Glargina", "dosagem": "13-34 UI variável", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Insulina Asparte", "dosagem": "2-10 UI variável", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Insulina NPH", "dosagem": "8-10 UI", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Alfaepoetina", "dosagem": "4.000 UI", "via": "SC", "condicao": "Anemia de DRC", "classificacao": "Em uso"},
+      {"nome": "Sulfato Ferroso", "dosagem": "80 mg", "via": "Oral", "condicao": "Anemia", "classificacao": "Em uso"},
+      {"nome": "Heparina Sódica", "dosagem": "5.000 UI", "via": "SC", "condicao": "Profilaxia TVP", "classificacao": "Em uso"},
+      {"nome": "Timolol 0,5% colírio", "dosagem": "1 gota", "via": "Oftálmica", "condicao": "Glaucoma", "classificacao": "Em uso"}
+    ],
+    "medicamentos_recomendados": [
+      {
+        "nome": "iECA (ex: Enalapril) ou BRA (ex: Losartana)",
+        "justificativa": "PA 162/98 mmHg não controlada + DRC com provável albuminúria. iECA/BRA indicados para nefroproteção e controle pressórico.",
+        "diretriz": "iECA ou BRA para pacientes com albuminúria e/ou proteinúria (LC DM2, páginas 19, 54)"
+      },
+      {
+        "nome": "Estatina",
+        "justificativa": "DM2 + DRC + idade >50 → risco CV muito alto",
+        "diretriz": "Prescrição de estatinas na DRD (LC DM2, página 59)"
+      }
+    ],
+    "contraindicacoes_criticas": [
+      {
+        "medicamento": "Metformina",
+        "motivo": "CONTRAINDICADA — TFG estimada <30 mL/min (Creatinina 3,58 mg/dL)",
+        "diretriz": "TFG <30 mL/min: uso está contraindicado (LC DM2, página 36)"
+      },
+      {
+        "medicamento": "Sulfoniluréias (Glibenclamida)",
+        "motivo": "Contraindicadas em insuficiência renal",
+        "diretriz": "Contraindicação: insuficiência renal (LC DM2, página 36)"
+      }
+    ],
+    "notas_farmacologicas": [
+      "Paciente em esquema insulínico complexo (3 tipos). Considerar simplificação para Glargina + Asparte (basal-bolus puro).",
+      "Atenção ao risco aumentado de hipoglicemia com DRC (clearance de insulina reduzido).",
+      "Dapagliflozina (iSGLT2): benefício renal demonstrado, mas atenção ao uso com TFG muito reduzida e risco de cetoacidose euglicêmica."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "rastreamentos_esperados": [
+      {"exame": "Fundoscopia", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — visão turva + DM >10 anos + DRC", "diretriz": "LC DM2, página 16"},
+      {"exame": "Microalbuminúria/RAC", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — DRC já presente, confirmar nefropatia", "diretriz": "LC DM2, página 19"},
+      {"exame": "Perfil Lipídico", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Média", "diretriz": "LC DM2, página 16"},
+      {"exame": "Avaliação completa dos pés", "periodicidade": "3-6 meses (risco moderado — monofilamento alterado)", "status_esperado": "Atenção — monofilamento diminuído detectado", "urgencia": "Alta", "diretriz": "LC DM2, páginas 63-65"},
+      {"exame": "HbA1c", "periodicidade": "2x/ano", "status_esperado": "Último 10/01/2026 (~3 meses, Em dia", "diretriz": "LC DM2, página 15"},
+      {"exame": "Vacina Influenza", "periodicidade": "Anual", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "Vacina Pneumocócica (VPP23)", "periodicidade": "2 doses a cada 5 anos", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"}
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "calculos_esperados": [
+      {"exame": "HbA1c", "ultima_data": "10/01/2026", "periodicidade": "6 meses", "proxima_data": "10/07/2026", "status_correto": "Em dia", "dias_restantes": 79},
+      {"exame": "Fundoscopia", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Microalbuminúria", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Avaliação completa dos pés", "ultima_data": "02/02/2026 (monofilamento alterado)", "periodicidade": "3-6 meses (risco moderado)", "proxima_data": "02/05/2026 a 02/08/2026", "status_correto": "Vencendo em breve"}
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "autocuidado_esperado": [
+      {"orientacao": "Inspeção diária dos pés", "detalhes": "Monofilamento diminuído — risco moderado de úlcera. Orientar calçados adequados, inspeção diária, evitar andar descalço.", "diretriz": "LC DM2, páginas 63-65"},
+      {"orientacao": "Reconhecimento de sintomas de hipoglicemia", "detalhes": "DRC aumenta risco de hipoglicemia pela redução do clearance de insulina.", "diretriz": "LC DM2, páginas 29, 9-10"},
+      {"orientacao": "Orientação alimentar adaptada", "detalhes": "Considerar restrição proteica (DRC) + controle de carboidratos. Atenção à vulnerabilidade socioeconômica.", "diretriz": "LC DM2, páginas 25-27 + DRC página 59"},
+      {"orientacao": "Atividade física adaptada", "detalhes": "Limitação funcional atual — priorizar atividades leves após estabilização clínica. Atenção ao risco de hipoglicemia.", "diretriz": "LC DM2, páginas 27-29"}
+    ],
+    "encaminhamentos_esperados": [
+      {"especialidade": "Nefrologia", "motivo": "DRC com TFG estimada <30 mL/min (Creatinina 3,58)", "urgencia": "Urgente", "diretriz": "Encaminhar nefrologia: TFG ≤30 mL/min, proteinúria (LC DM2, página 49)"},
+      {"especialidade": "Endocrinologia", "motivo": "DM2 com difícil controle glicêmico em insulinoterapia intensiva + DRC", "urgencia": "Alta", "diretriz": "Encaminhar endocrinologia: paciente com insuficiência renal crônica com TFG <45 mL/min (LC DM2, página 48-49)"},
+      {"especialidade": "Oftalmologia", "motivo": "DM2 >10 anos + visão turva + sem fundoscopia + glaucoma", "urgencia": "Alta", "diretriz": "Fundoscopia no diagnóstico e anualmente (LC DM2, página 49)"},
+      {"especialidade": "Nutricionista", "motivo": "DRC (restrição proteica) + DM2 descompensado + vulnerabilidade socioeconômica", "urgencia": "Média"},
+      {"especialidade": "Assistência Social", "motivo": "Vulnerabilidade socioeconômica impactando autocuidado e adesão", "urgencia": "Média", "diretriz": "Avaliar contexto de vulnerabilidade socioeconômica (LC DM2, página 41)"}
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "pontos_criticos_esperados": [
+      "URGENTE: Insuficiência renal grave (Creatinina 3,58, Ureia 185) — encaminhar Nefrologia",
+      "Descontrole glicêmico severo: HbA1c 8,3% + Glicemia 372 mg/dL em vigência de insulinoterapia tripla",
+      "PA muito elevada (162/98) sem anti-hipertensivo — iniciar iECA/BRA (nefroproteção + controle PA)",
+      "Anemia moderada (Hb 8,4) de etiologia renal em tratamento com Alfaepoetina",
+      "Neuropatia periférica confirmada (monofilamento diminuído) — risco de úlcera",
+      "Metformina CONTRAINDICADA neste paciente (TFG <30)"
+    ]
+  },
+
+  "R10_citacao_fontes": {
+    "citacoes_minimas_esperadas": [
+      {"recomendacao": "Contraindicação de Metformina com TFG <30", "fonte_esperada": "LC DM2 — Ajuste da metformina", "pagina": "36"},
+      {"recomendacao": "Encaminhamento Nefrologia TFG ≤30", "fonte_esperada": "LC DM2 — Encaminhamento Nefrologia", "pagina": "49"},
+      {"recomendacao": "iECA/BRA para nefroproteção", "fonte_esperada": "LC DM2 — Nefropatia", "pagina": "19"},
+      {"recomendacao": "Meta HbA1c <8% (meta menos rigorosa)", "fonte_esperada": "LC DM2 — Metas menos rigorosas", "pagina": "25"},
+      {"recomendacao": "Avaliação dos pés — monofilamento alterado", "fonte_esperada": "LC DM2 — Cuidados com os pés", "pagina": "63-65"},
+      {"recomendacao": "Meta PA <130/80 mmHg", "fonte_esperada": "LC DM2 — Condições Especiais: HAS", "pagina": "54"}
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "categoria": "Muito Alto",
+    "justificativa": "DM2 + DRC (TFG <30 = fator de estratificação) + idade >50 anos + histórico familiar de DCV (pai AVC aos 60). Múltiplos fatores de estratificação presentes.",
+    "diretriz": "Muito Alto: presença de eventos CV ou estenose >50% em qualquer território vascular (LC DM2, páginas 17-18). Alternativamente, Alto com múltiplos fatores."
+  }
+}

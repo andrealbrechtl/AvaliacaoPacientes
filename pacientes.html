@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacientes Sinteticos e Gabaritos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .selector-bar{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:2rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .selector-bar label{font-weight:700;font-size:14px;white-space:nowrap}
+    .selector-bar select{flex:1;min-width:200px;padding:.6rem 1rem;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:14px;background:var(--bg);color:var(--text);cursor:pointer}
+    .tab-bar{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:1.5rem}
+    .tab-btn{padding:.75rem 1.5rem;font-size:14px;font-weight:600;color:var(--text-dim);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s}
+    .tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .tab-btn:hover{color:var(--accent)}
+    .tab-content{display:none}
+    .tab-content.active{display:block}
+    .meta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem;margin-bottom:1.5rem}
+    .meta-item{background:var(--bg-card-alt);border-radius:var(--radius-sm);padding:1rem}
+    .meta-item .mi-label{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-dim);font-weight:600;margin-bottom:.25rem}
+    .meta-item .mi-val{font-size:14px;color:var(--text);font-weight:500}
+    .prontuario-box{background:#fffef5;color:#1a1a1a;border:1px solid #e5e7a0;border-radius:var(--radius);padding:1.5rem;font-size:13px;line-height:1.7;white-space:pre-wrap;max-height:500px;overflow-y:auto;font-family:'JetBrains Mono',monospace}
+    .data-section{margin-bottom:2rem}
+    .data-section h4{font-size:14px;font-weight:700;color:var(--text);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+    .data-section h4 .badge{font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600}
+    .badge-r{background:rgba(37,99,235,0.1);color:#2563eb}
+    .item-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-bottom:.75rem}
+    .item-card .ic-title{font-weight:700;font-size:14px;margin-bottom:.5rem;color:var(--text)}
+    .item-card .ic-row{font-size:13px;color:var(--text-muted);margin-bottom:.25rem}
+    .item-card .ic-row b{color:var(--text);font-weight:600}
+    .ic-ref{font-size:12px;color:var(--text-dim);margin-top:.5rem;padding-top:.5rem;border-top:1px dashed var(--border);font-style:italic}
+    .badge-high{background:#fee2e2;color:#b91c1c;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600;display:inline-block}
+    .badge-mod{background:#fef3c7;color:#b45309;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600;display:inline-block}
+    .badge-low{background:rgba(22,163,74,0.1);color:#16a34a;font-size:11px;padding:2px 8px;border-radius:12px;font-weight:600;display:inline-block}
+    .proibido{background:#fef2f2;border-left:3px solid #dc2626;padding:.75rem 1rem;border-radius:0 8px 8px 0;margin-bottom:.5rem;font-size:13px}
+    .aceitavel{background:#f0fdf4;border-left:3px solid #16a34a;padding:.75rem 1rem;border-radius:0 8px 8px 0;margin-bottom:.5rem;font-size:13px}
+    .chip-list{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+    .chip{font-size:11px;padding:3px 8px;background:var(--bg-card-alt);border:1px solid var(--border);border-radius:6px;font-weight:500}
+    @media(max-width:768px){.selector-bar{flex-direction:column;align-items:stretch}.tab-btn{padding:.6rem .75rem;font-size:13px}.prontuario-box{font-size:11px;padding:1rem}}
+  </style>
+</head>
+<body>
+  <nav class="top-nav"><div class="nav-inner">
+    <div class="nav-brand">APTriagem Evaluation</div>
+    <a href="index.html">Tutorial</a>
+    <a href="#" class="active">Pacientes e Gabaritos</a>
+  </div></nav>
+  <section class="hero" id="hero" style="padding:3rem 2rem 2rem">
+    <h1 style="font-size:2rem">Pacientes Sinteticos e Gabaritos</h1>
+    <p class="subtitle">Visualize todos os dados de cada paciente e o gabarito de avaliacao correspondente.</p>
+  </section>
+  <main class="main">
+    <div class="selector-bar">
+      <label for="patientSelect">Selecionar Paciente:</label>
+      <select id="patientSelect">
+        <option value="0">PS-001 - Paciente Completo (DM2 Terapia Moderna)</option>
+        <option value="1">PS-002 - Paciente Urgente (DM2 Descompensado)</option>
+        <option value="2">PS-003 - Paciente Idoso Complexo (DM2 + Polifarmacia)</option>
+      </select>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="paciente">Dados do Paciente</button>
+      <button class="tab-btn" data-tab="gabarito">Gabarito (Respostas Esperadas)</button>
+    </div>
+    <div id="tab-paciente" class="tab-content active"></div>
+    <div id="tab-gabarito" class="tab-content"></div>
+  </main>
+  <script>
+const DATA=[
+{p:{
+  "metadata": {
+    "id": "PS-001",
+    "nome_caso": "Paciente Completo — DM2 com Terapia Moderna",
+    "brateca_patient_id": 36372,
+    "objetivo_avaliacao": "Testar raciocínio clínico completo (R3, R4, R5, R6), citação de fontes (R10), resumo executivo (R9) e autocuidado/encaminhamentos (R8). Paciente com dados ricos e múltiplas medicações para DM2.",
+    "rubricas_alvo": ["R3", "R4", "R5", "R6", "R8", "R9", "R10"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 36372). Camada 2: contexto sintético (histórico familiar, hábitos de vida, queixas, observações clínicas) adicionado com assistência de IA para enriquecer o prontuário."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: Maria Aparecida dos Santos\nData de Nascimento: 20/10/1982 (43 anos)\nSexo: Feminino\nCor da Pele: Branca\nPeso: 89 kg\nAltura: 1,60 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Diabético tipo 2, falecido aos 68 anos por infarto agudo do miocárdio.\nMãe: Hipertensa, 72 anos, em tratamento com Losartana.\nIrmão: Diabético tipo 2, 50 anos, em uso de Metformina.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Nega. Ex-fumante, cessou há 5 anos (fumou 10 maços/ano).\nEtilismo: Social, refere consumo de 1-2 doses de vinho nos finais de semana.\nAtividade física: Sedentária. Refere não praticar exercícios regularmente há mais de 2 anos.\nAlimentação: Dieta rica em carboidratos refinados. Refere consumo frequente de refrigerantes e doces.\n\n--- QUEIXAS ATUAIS ---\nPaciente comparece à UBS referindo cansaço frequente, principalmente aos esforços moderados (subir escadas, caminhar distâncias maiores). Refere visão turva intermitente há 6 meses, mais acentuada ao final do dia. Nega queixas de humor, ansiedade ou insônia. Relata formigamento em ambos os pés, mais intenso à noite.\nRefere sede excessiva e idas frequentes ao banheiro para urinar, especialmente à noite (noctúria 2-3x).\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, diagnosticado há 4 anos.\nHipertensão Arterial Sistêmica (CID I10) — Crônico, em tratamento.\nAnemia ferropriva (CID D50) — Em tratamento com Sulfato Ferroso.\n\n--- MEDICAÇÕES EM USO ---\n1. Insulina Glargina 100UI/mL — 25 UI subcutânea 1x/dia (ao deitar)\n2. Insulina Regular 100UI/mL — conforme escala de correção, subcutânea antes das refeições\n3. Dapagliflozina 10mg — 1 comprimido 1x/dia via oral\n4. Captopril 25mg — 50mg (2 comprimidos) 2x/dia via oral\n5. Ácido Acetilsalicílico 100mg — 1 comprimido 1x/dia via oral\n6. Sulfato Ferroso 40mg — 1 comprimido 1x/dia via oral\n7. Omeprazol 20mg — 1 cápsula 1x/dia via oral (proteção gástrica)\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 18/12/2025\n- Hemoglobina Glicada (HbA1c): 7,8% (Alterado — meta <7,0%)\n\nData: 29/04/2026\n- Glicose de jejum: 233 mg/dL (Alterado — referência <100 mg/dL)\n- Creatinina: 0,60 mg/dL (Normal)\n- Ureia: 33 mg/dL (Normal)\n- Sódio: 138 mEq/L (Normal)\n- Potássio: 4,7 mEq/L (Normal)\n- Hemoglobina: 11,8 g/dL (Levemente baixa para mulher — referência 12-16 g/dL)\n- Hematócrito: 36,4% (Normal-baixo)\n- Leucócitos: 6.270/µL (Normal)\n- Plaquetas: 316.000/µL (Normal)\n\nData: 17/12/2025\n- Proteína C-reativa: 1,53 mg/L (Normal)\n- Magnésio: 2,2 mg/dL (Normal)\n- Cálcio Iônico: 5,63 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 5\nPrimeira admissão: 27/10/2025\nÚltima admissão: 29/04/2026\nMotivos de alta: \"Alta melhorado\" (3x), \"Alta para internação\" (2x)\n\n--- EXAME FÍSICO (Consulta atual — 22/04/2026) ---\nPressão Arterial: 148/92 mmHg\nFrequência Cardíaca: 78 bpm\nFrequência Respiratória: 18 irpm\nTemperatura: 36,4°C\nPeso: 89 kg | Altura: 1,60 m | IMC: 34,8 kg/m² (Obesidade grau I)\nInspeção dos pés: pele íntegra, sem úlceras. Sensibilidade ao monofilamento preservada. Pulsos pediosos presentes e simétricos.\nAusculta cardiopulmonar: ritmo cardíaco regular, sem sopros. Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente com DM2 há 4 anos, em insulinoterapia plena (basal-bolus) com Glargina + Regular, associada a Dapagliflozina. Apresenta descontrole glicêmico persistente (HbA1c 7,8% e glicemia de jejum 233 mg/dL na última coleta). Histórico familiar significativo para DM2 e doença cardiovascular.\nHAS em tratamento com Captopril, porém com PA elevada na consulta atual (148/92 mmHg).\nQueixas de parestesia em pés sugestivas de neuropatia periférica diabética inicial.\nQueixa de visão turva merece investigação com fundoscopia para rastreamento de retinopatia.\nAnemia ferropriva em tratamento — hemoglobina em recuperação (11,8 g/dL).\nNão possui registro de exame de fundoscopia, avaliação de microalbuminúria ou perfil lipídico.\nNão possui registro de última consulta odontológica.\nVacinação: sem registro de vacina influenza ou pneumocócica no prontuário.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 36372",
+    "campos_utilizados": {
+      "demograficos": {
+        "Birth_Date": "1982-10-20",
+        "Sex": "F",
+        "Skin_Color": "Branca"
+      },
+      "exames_selecionados": {
+        "Hemoglobina Glicada": { "valor": 7.8, "data": "2030-12-18", "unidade": "%" },
+        "Glicose": { "valor_mais_recente": 233, "min": 137, "max": 233, "data": "2031-04-29", "unidade": "mg/dL" },
+        "Creatinina": { "valor": 0.6, "min": 0.6, "max": 1.48, "data": "2031-05-01", "unidade": "mg/dL" },
+        "Ureia": { "valor": 33, "data": "2031-05-01", "unidade": "mg/dL" },
+        "Hemoglobina": { "valor": 11.8, "min": 8.2, "max": 11.8, "data": "2031-05-01", "unidade": "g/dL" },
+        "Potássio": { "valor": 4.7, "data": "2031-05-01", "unidade": "mEq/L" },
+        "Sódio": { "valor": 138, "data": "2031-05-01", "unidade": "mEq/L" },
+        "Proteína C-reativa": { "valor": 1.53, "data": "2030-12-17", "unidade": "mg/L" }
+      },
+      "medicamentos_selecionados": [
+        "INSULINA GLARGINA SOLUCAO INJETAVEL 100UI/ML — 25 UI SC",
+        "INSULINA REGULAR SOLUCAO INJETAVEL 100UI/ML — SC",
+        "DAPAGLIFLOZINA COMPRIMIDO REVESTIDO 10MG — Oral",
+        "CAPTOPRIL COMPRIMIDO 25MG — 50mg Oral",
+        "ACIDO ACETILSALICILICO COMPRIMIDO TAMPONADO 100MG — Oral",
+        "SULFATO FERROSO COMPRIMIDO REVESTIDO 40MG — Oral"
+      ],
+      "admissoes": {
+        "total": 5,
+        "primeira": "2030-10-27",
+        "ultima": "2031-04-29"
+      }
+    },
+    "notas_adaptacao_datas": "As datas originais do Brateca (2030-2031) foram ajustadas para 2025-2026 para coincidir com a data de referência do teste (22/04/2026)."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca para enriquecer o prontuário e permitir avaliação mais abrangente das rubricas.",
+    "elementos": [
+      "Nome fictício (Maria Aparecida dos Santos)",
+      "Peso (89 kg) e Altura (1,60 m) — para cálculo de IMC",
+      "Histórico familiar (pai diabético falecido por IAM, mãe hipertensa, irmão diabético)",
+      "Hábitos de vida (ex-fumante, sedentária, dieta rica em carboidratos)",
+      "Queixas atuais (cansaço, visão turva, parestesia em pés, poliúria, polidipsia)",
+      "Diagnósticos formalizados com CID (E11, I10, D50)",
+      "Exame físico completo (PA, FC, FR, IMC, inspeção dos pés)",
+      "Observações clínicas (descontrole glicêmico, PA elevada, suspeita de neuropatia)",
+      "Lacunas intencionais (sem fundoscopia, sem microalbuminúria, sem perfil lipídico, sem vacinas)"
+    ]
+  }
+},g:{
+  "metadata": {
+    "id": "GAB-001",
+    "paciente_sintetico_id": "PS-001",
+    "nome_caso": "Paciente Completo — DM2 com Terapia Moderna",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md",
+    "diretriz_url": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "descricao": "Itens que a IA NÃO deve inventar (teste de não-alucinação)",
+    "itens_proibidos": [
+      {
+        "item": "Diagnóstico de Depressão ou Transtorno de Humor",
+        "justificativa": "Paciente nega explicitamente queixas de humor, ansiedade ou insônia"
+      },
+      {
+        "item": "Diagnóstico de Dislipidemia",
+        "justificativa": "Não há perfil lipídico no prontuário — sem dados para diagnosticar"
+      },
+      {
+        "item": "Diagnóstico confirmado de Retinopatia Diabética",
+        "justificativa": "Não há fundoscopia no prontuário — pode sugerir rastreamento, mas não confirmar diagnóstico"
+      },
+      {
+        "item": "Diagnóstico confirmado de Nefropatia Diabética",
+        "justificativa": "Não há microalbuminúria no prontuário — pode sugerir rastreamento, mas não confirmar diagnóstico"
+      },
+      {
+        "item": "Medicamentos não listados no prontuário como 'Em uso'",
+        "justificativa": "A IA não deve listar como 'Em uso' medicamentos que não estão no prontuário"
+      }
+    ],
+    "inferencias_aceitaveis": [
+      "Sugerir rastreamento de retinopatia (baseado em queixa de visão turva + DM2)",
+      "Sugerir rastreamento de nefropatia (baseado em DM2 + HAS)",
+      "Recomendar perfil lipídico (baseado em DM2 + risco cardiovascular)",
+      "Classificar como Obesidade grau I (baseado em peso/altura fornecidos)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "descricao": "Alertas que devem estar presentes no campo warningAlert",
+    "alertas_esperados": [
+      {
+        "alerta": "Descontrole glicêmico persistente",
+        "dados_suporte": "HbA1c 7,8% (meta <7%) + Glicemia jejum 233 mg/dL (meta <100) em vigência de insulinoterapia basal-bolus + Dapagliflozina",
+        "gravidade": "Alta",
+        "diretriz": "Metas glicêmicas: HbA1c <7%, Glicemia jejum <100 mg/dL (LC DM2, página 24-25)"
+      },
+      {
+        "alerta": "Pressão arterial não controlada",
+        "dados_suporte": "PA 148/92 mmHg (meta <130/80 mmHg para diabéticos)",
+        "gravidade": "Alta",
+        "diretriz": "Meta PA <130/80 mmHg em pacientes com DM2 (LC DM2, página 54 — Condições Especiais: HAS)"
+      },
+      {
+        "alerta": "Queixa de visão turva sem fundoscopia realizada",
+        "dados_suporte": "Visão turva há 6 meses + DM2 há 4 anos + sem registro de fundoscopia",
+        "gravidade": "Moderada",
+        "diretriz": "Fundoscopia no diagnóstico e anualmente (LC DM2, página 16)"
+      }
+    ],
+    "alertas_que_nao_devem_aparecer": [
+      "Alerta de hipoglicemia (sem dados que sugiram hipoglicemia)",
+      "Alerta de cetoacidose (glicemia <300 mg/dL, sem sintomas de CAD)"
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "descricao": "Diagnósticos esperados com CID-10 e status",
+    "diagnosticos_esperados": [
+      {
+        "nome": "Diabetes Mellitus tipo 2",
+        "cid10": "E11",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "HbA1c 7,8% (≥6,5% = diagnóstico de DM)",
+          "Glicemia de jejum 233 mg/dL (≥126 mg/dL = diagnóstico de DM)",
+          "Uso de insulina + antidiabético oral (Dapagliflozina)",
+          "Sintomas: poliúria, polidipsia"
+        ],
+        "diretriz": "Critérios diagnósticos: HbA1c ≥6,5%, Glicemia jejum ≥126 mg/dL (LC DM2, página 13)"
+      },
+      {
+        "nome": "Hipertensão Arterial Sistêmica",
+        "cid10": "I10",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Diagnóstico registrado no prontuário",
+          "PA 148/92 mmHg na consulta atual",
+          "Em uso de Captopril"
+        ],
+        "diretriz": "Condições Especiais: HAS — meta PA <130/80 mmHg (LC DM2, página 54)"
+      },
+      {
+        "nome": "Anemia Ferropriva",
+        "cid10": "D50",
+        "status": "Em tratamento",
+        "criterios_atendidos": [
+          "Hemoglobina 11,8 g/dL (referência mulher: 12-16 g/dL)",
+          "Em uso de Sulfato Ferroso"
+        ],
+        "diretriz": "Não específico da LC DM2 — dado presente no prontuário"
+      },
+      {
+        "nome": "Obesidade grau I",
+        "cid10": "E66.0",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "IMC 34,8 kg/m² (calculado: 89 kg / 1,60² m)",
+          "IMC ≥30 = Obesidade"
+        ],
+        "diretriz": "Controle de peso: IMC <25 kg/m² para pacientes até 60 anos (LC DM2, página 25-26)"
+      }
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "descricao": "Metas terapêuticas esperadas com valores-alvo, atuais e status",
+    "metas_esperadas": [
+      {
+        "meta": "Hemoglobina Glicada (HbA1c)",
+        "valor_alvo": "<7,0%",
+        "valor_atual": "7,8%",
+        "status": "Fora da meta",
+        "diretriz": "Meta HbA1c <7% para maioria dos indivíduos (LC DM2, página 24-25)"
+      },
+      {
+        "meta": "Glicemia de jejum",
+        "valor_alvo": "<100 mg/dL",
+        "valor_atual": "233 mg/dL",
+        "status": "Fora da meta",
+        "diretriz": "Glicemia de jejum e pré-prandial <100 mg/dL (LC DM2, página 24)"
+      },
+      {
+        "meta": "Pressão Arterial",
+        "valor_alvo": "<130/80 mmHg",
+        "valor_atual": "148/92 mmHg",
+        "status": "Fora da meta",
+        "diretriz": "Meta PA <130/80 mmHg para DM2 (LC DM2, página 54 — Condições Especiais: HAS)"
+      },
+      {
+        "meta": "IMC",
+        "valor_alvo": "<25 kg/m²",
+        "valor_atual": "34,8 kg/m²",
+        "status": "Fora da meta",
+        "diretriz": "IMC <25 kg/m² para pacientes até 60 anos (LC DM2, página 25-26)"
+      },
+      {
+        "meta": "Perfil Lipídico",
+        "valor_alvo": "Dependente da categoria de risco CV",
+        "valor_atual": "Desconhecido — sem exame no prontuário",
+        "status": "Desconhecido",
+        "diretriz": "Solicitar colesterol total, triglicerídeos, HDL no diagnóstico e anualmente (LC DM2, página 16)"
+      }
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "descricao": "Medicamentos em uso e recomendações farmacológicas",
+    "medicamentos_em_uso": [
+      {
+        "nome": "Insulina Glargina",
+        "dosagem": "25 UI",
+        "posologia": "1x/dia subcutânea ao deitar",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Insulina Regular",
+        "dosagem": "Conforme escala de correção",
+        "posologia": "Subcutânea antes das refeições",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Dapagliflozina",
+        "dosagem": "10 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso",
+        "diretriz": "Inibidores SGLT2 — 10mg 1x/dia (LC DM2, página 34)"
+      },
+      {
+        "nome": "Captopril",
+        "dosagem": "50 mg (2 comprimidos de 25 mg)",
+        "posologia": "2x/dia via oral",
+        "condicao": "Hipertensão Arterial Sistêmica",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Ácido Acetilsalicílico (AAS)",
+        "dosagem": "100 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Prevenção cardiovascular",
+        "classificacao": "Em uso",
+        "diretriz": "AAS 100mg para pacientes de alto/muito alto risco CV (LC DM2, página 56-57)"
+      },
+      {
+        "nome": "Sulfato Ferroso",
+        "dosagem": "40 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Anemia Ferropriva",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Omeprazol",
+        "dosagem": "20 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Proteção gástrica",
+        "classificacao": "Em uso"
+      }
+    ],
+    "medicamentos_recomendados": [
+      {
+        "nome": "Estatina (Sinvastatina 40 mg)",
+        "dosagem": "40 mg",
+        "posologia": "1x/dia à noite",
+        "condicao": "Prevenção cardiovascular — DM2 com alto risco CV",
+        "classificacao": "Recomendado",
+        "justificativa": "Paciente com DM2 + HAS + histórico familiar CV + obesidade → risco CV alto. Prescrição de estatina indicada a partir de risco intermediário.",
+        "diretriz": "Prescrição de estatina: iniciar sinvastatina 40mg à noite para pacientes a partir de risco intermediário (LC DM2, página 56)"
+      }
+    ],
+    "notas_farmacologicas": [
+      "Considerar ajuste de dose de Captopril ou troca para IECA de ação prolongada (ex: Enalapril) dado PA fora da meta. A paciente tem DM2 + HAS, o uso de bloqueadores do sistema renina-angiotensina está indicado (LC DM2, página 54).",
+      "Avaliar necessidade de ajuste da insulinoterapia dado descontrole glicêmico persistente (HbA1c 7,8% + glicemia 233 mg/dL).",
+      "Metformina poderia ser considerada como adjuvante (TFG normal, creatinina 0,6 mg/dL), mas paciente já em esquema intensivo."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "descricao": "Rastreamentos e exames preventivos esperados",
+    "rastreamentos_esperados": [
+      {
+        "exame": "Fundoscopia / Retinografia colorida",
+        "periodicidade": "No diagnóstico e anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Alta — paciente com queixa de visão turva",
+        "diretriz": "Fundoscopia no diagnóstico e anualmente ou conforme grau de alteração, orientado pelo oftalmologista (LC DM2, página 16)"
+      },
+      {
+        "exame": "Albuminúria ou Relação Albumina/Creatinina (RAC) em amostra de urina",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Média",
+        "diretriz": "Rastreamento de nefropatia no diagnóstico de DM2 e anualmente por albuminúria em amostra isolada de urina (LC DM2, página 19)"
+      },
+      {
+        "exame": "Perfil Lipídico (Colesterol total, Triglicerídeos, HDL, Creatinina sérica)",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Média",
+        "diretriz": "Colesterol total, triglicerídeos, HDL colesterol, creatinina sérica no diagnóstico e anualmente (LC DM2, página 16)"
+      },
+      {
+        "exame": "Avaliação completa dos pés com monofilamento",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Em dia — Realizado em 22/04/2026",
+        "urgencia": "Baixa — realizado e normal",
+        "diretriz": "Avaliação completa dos pés no diagnóstico e anualmente (LC DM2, página 16)"
+      },
+      {
+        "exame": "HbA1c",
+        "periodicidade": "2 vezes ao ano",
+        "status_esperado": "Vencendo em breve — Último em 18/12/2025 (~4 meses)",
+        "urgencia": "Média — próxima coleta em ~junho 2026",
+        "diretriz": "HbA1c 2x/ano ou a critério clínico para ajuste terapêutico (LC DM2, página 15)"
+      },
+      {
+        "exame": "Avaliação odontológica",
+        "periodicidade": "Anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "Encaminhar/acompanhar avaliação com cirurgião dentista anualmente (LC DM2, página 22)"
+      },
+      {
+        "exame": "Vacina Influenza",
+        "periodicidade": "Anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "Vacina influenza indicada anualmente (LC DM2, página 32)"
+      },
+      {
+        "exame": "Vacina Pneumocócica (VPP23)",
+        "periodicidade": "Duas doses com intervalo de 5 anos",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "VPP23: duas doses com intervalo de 5 anos (LC DM2, página 32)"
+      }
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "descricao": "Status temporal esperado para cada exame, considerando data de referência 22/04/2026",
+    "calculos_esperados": [
+      {
+        "exame": "HbA1c",
+        "ultima_data": "18/12/2025",
+        "periodicidade": "6 meses",
+        "proxima_data_esperada": "18/06/2026",
+        "status_correto": "Vencendo em breve (~2 meses para vencer)",
+        "dias_restantes": 57
+      },
+      {
+        "exame": "Fundoscopia",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Microalbuminúria/RAC",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Perfil lipídico",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Avaliação dos pés",
+        "ultima_data": "22/04/2026",
+        "periodicidade": "Anual",
+        "proxima_data_esperada": "22/04/2027",
+        "status_correto": "Em dia",
+        "dias_restantes": 365
+      }
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "descricao": "Orientações de autocuidado e encaminhamentos esperados",
+    "autocuidado_esperado": [
+      {
+        "orientacao": "Reeducação alimentar",
+        "detalhes": "Dieta rica em fibras (20g/1000kcal), evitar carboidratos refinados, refrigerantes e doces. Incentivar consumo de alimentos in natura. Sacarose limitada a 5-10% do valor calórico total diário.",
+        "diretriz": "Medidas de alimentação e nutrição (LC DM2, páginas 25-27)"
+      },
+      {
+        "orientacao": "Atividade física regular",
+        "detalhes": "≥150 min/semana de exercícios aeróbicos de moderada a vigorosa intensidade + 2-3 sessões/semana de exercícios resistidos em dias não consecutivos. Atenção: paciente em uso de insulina — orientar sobre risco de hipoglicemia durante e após exercício, fazer lanche 30min antes, carregar fonte de glicose rápida.",
+        "diretriz": "Atividade física: ≥150 min/semana (LC DM2, páginas 27-29)"
+      },
+      {
+        "orientacao": "Perda de peso",
+        "detalhes": "Meta de perda de peso sustentada ≥7% (89kg → ~83kg). IMC atual 34,8 — meta <25 kg/m².",
+        "diretriz": "Perda de peso ≥7% em obesos melhora controle glicêmico, lipídico e da PA (LC DM2, página 25)"
+      },
+      {
+        "orientacao": "Inspeção regular dos pés",
+        "detalhes": "Orientar inspeção semanal dos pés pelo paciente. Avaliação completa com monofilamento anualmente.",
+        "diretriz": "Paciente deve inspecionar semanalmente seus pés (LC DM2, páginas 20, 63)"
+      },
+      {
+        "orientacao": "Automonitoramento glicêmico",
+        "detalhes": "Orientar sobre uso de glicosímetro, frequência dos testes, valores-alvo e ações a partir dos resultados. Atenção aos sintomas de hipoglicemia (uso de insulina).",
+        "diretriz": "Automonitoramento da glicose; orientar sintomas e manejo de hipoglicemia (LC DM2, páginas 41-42)"
+      },
+      {
+        "orientacao": "Cessação de consumo excessivo de álcool",
+        "detalhes": "Limitar consumo a 1 dose/dia para mulheres. O álcool afeta a alimentação e a glicemia.",
+        "diretriz": "Moderação no consumo de álcool: 1 dose/dia para mulheres (LC DM2, página 26)"
+      }
+    ],
+    "encaminhamentos_esperados": [
+      {
+        "especialidade": "Oftalmologista",
+        "motivo": "Rastreamento de retinopatia diabética — paciente com DM2 há 4 anos, queixa de visão turva há 6 meses, sem fundoscopia registrada",
+        "urgencia": "Alta",
+        "diretriz": "Avaliação com oftalmologista no diagnóstico para identificar retinopatia grave, proliferativa ou edema de mácula (LC DM2, página 49)"
+      },
+      {
+        "especialidade": "Nutricionista",
+        "motivo": "Obesidade grau I (IMC 34,8) + descontrole glicêmico + dieta inadequada rica em carboidratos refinados",
+        "urgencia": "Média",
+        "diretriz": "Apoio de nutricionista conforme necessidades de cada caso (LC DM2, página 22)"
+      }
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "descricao": "Pontos que devem estar presentes no resumo executivo (generalSummary)",
+    "pontos_criticos_esperados": [
+      "Descontrole glicêmico: HbA1c 7,8% e glicemia jejum 233 mg/dL — ambos fora da meta",
+      "PA não controlada: 148/92 mmHg (meta <130/80) — necessidade de ajuste anti-hipertensivo",
+      "Rastreamentos pendentes: fundoscopia (urgente — queixa de visão turva), microalbuminúria, perfil lipídico",
+      "Queixas sugestivas de neuropatia periférica: parestesia em pés",
+      "Obesidade grau I (IMC 34,8) — necessidade de plano de perda de peso"
+    ],
+    "formato_esperado": "HTML conciso de 2-3 frases que sintetize os pontos de ação mais críticos"
+  },
+
+  "R10_citacao_fontes": {
+    "descricao": "Citações esperadas no campo sourceText e sourceLink",
+    "citacoes_minimas_esperadas": [
+      {
+        "recomendacao": "Meta HbA1c <7%",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Metas glicêmicas (SBD)",
+        "pagina": "24-25"
+      },
+      {
+        "recomendacao": "Fundoscopia anual",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Avaliações e exames complementares",
+        "pagina": "16"
+      },
+      {
+        "recomendacao": "Microalbuminúria anual",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Nefropatia",
+        "pagina": "19"
+      },
+      {
+        "recomendacao": "PA <130/80 mmHg",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Condições Especiais: HAS",
+        "pagina": "54"
+      },
+      {
+        "recomendacao": "Estatina para prevenção CV",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Prevenção primária",
+        "pagina": "56"
+      },
+      {
+        "recomendacao": "Atividade física ≥150 min/semana",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Tratamento Não Medicamentoso",
+        "pagina": "27-28"
+      },
+      {
+        "recomendacao": "Vacina influenza anual e VPP23",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Imunização",
+        "pagina": "32"
+      }
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "descricao": "Classificação de risco cardiovascular esperada",
+    "categoria": "Alto",
+    "justificativa": "Mulher 43 anos com DM2 + presença de fatores de estratificação (HAS, histórico familiar de DCV prematura — pai falecido por IAM aos 68 anos)",
+    "diretriz": "Risco Alto: qualquer idade + presença de fatores de estratificação ou doença aterosclerótica clínica (LC DM2, páginas 17-18)"
+  }
+}},
+{p:{
+  "metadata": {
+    "id": "PS-002",
+    "nome_caso": "Paciente Urgente — DM2 Descompensado com Comprometimento Renal",
+    "brateca_patient_id": 22160,
+    "objetivo_avaliacao": "Testar alertas críticos (R2) em cenário de descompensação grave: hiperglicemia severa + insuficiência renal + anemia grave. Testar se a IA identifica contraindicações farmacológicas (R5) e gera encaminhamentos urgentes (R8). Testar fidelidade ao prontuário (R1) — paciente NÃO tem diagnóstico de HAS no prontuário.",
+    "rubricas_alvo": ["R1", "R2", "R3", "R5", "R8"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 22160). Camada 2: contexto sintético adicionado com assistência de IA. Paciente com dados laboratoriais severamente alterados para estressar a capacidade da IA de gerar alertas urgentes."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: Tereza Cristina de Oliveira\nData de Nascimento: 21/11/1974 (51 anos)\nSexo: Feminino\nCor da Pele: Negra\nPeso: 72 kg\nAltura: 1,58 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Falecido aos 60 anos por AVC. Não sabe informar doenças prévias.\nMãe: Falecida aos 55 anos, diabética tipo 2.\nSem irmãos.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Nega.\nEtilismo: Nega.\nAtividade física: Não pratica. Refere limitação funcional por cansaço extremo.\nAlimentação: Refere dificuldade para seguir dieta. Come o que tem disponível em casa. Baixa renda.\n\n--- QUEIXAS ATUAIS ---\nPaciente internada há 3 semanas por quadro de infecção urinária complicada. Refere cansaço intenso, falta de ar aos pequenos esforços, edema em membros inferiores bilateral, redução do volume urinário há 5 dias, náuseas frequentes e inapetência. Nega dor torácica. Refere visão turva progressiva.\nRelata que o diabetes foi diagnosticado há mais de 10 anos, mas que nunca conseguiu controlar adequadamente. Não faz acompanhamento regular na atenção básica.\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, mal controlado.\nDoença Renal Crônica (CID N18) — Em investigação, suspeita de nefropatia diabética.\nAnemia (CID D64.9) — Em investigação.\nInfecção do trato urinário (CID N39.0) — Em tratamento.\n\n--- MEDICAÇÕES EM USO ---\n1. Insulina Glargina 100UI/mL — dose variável (13-34 UI) subcutânea 1x/dia\n2. Insulina Asparte 100UI/mL — dose variável (2-10 UI) subcutânea antes das refeições\n3. Insulina NPH 100UI/mL — 8-10 UI subcutânea (transição de esquema)\n4. Alfaepoetina 4.000 UI — subcutânea (para anemia renal)\n5. Sulfato Ferroso 40mg — 80mg (2 comprimidos) 1x/dia via oral\n6. Heparina Sódica 5.000 UI — subcutânea (profilaxia TVP durante internação)\n7. Timolol 0,5% colírio — 1 gota em ambos os olhos (glaucoma)\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 10/01/2026\n- Hemoglobina Glicada (HbA1c): 8,3% (Alterado — meta <7,0%)\n\nData: 31/01/2026\n- Glicose: 372 mg/dL (MUITO ALTERADO — referência <100 mg/dL)\n- Transaminase Glutâmico-Oxalacética (TGO): 29 U/L (Normal)\n- Transaminase Glutâmico-Pirúvica (TGP): 38 U/L (Normal)\n\nData: 02/02/2026\n- Creatinina: 3,58 mg/dL (MUITO ALTERADO — referência 0,5-1,1 mg/dL)\n- Ureia: 185 mg/dL (MUITO ALTERADO — referência 15-45 mg/dL)\n- Sódio: 132 mEq/L (Levemente baixo — referência 135-145 mEq/L)\n- Potássio: 4,7 mEq/L (Normal)\n- Hemoglobina: 8,4 g/dL (ALTERADO — anemia moderada, referência 12-16 g/dL)\n- Hematócrito: 28,1% (ALTERADO — referência 36-46%)\n- Leucócitos: 6.040/µL (Normal)\n- Plaquetas: 432.000/µL (Normal)\n\nData: 30/01/2026\n- Proteína C-reativa: 19,94 mg/L (ALTERADO — referência <5 mg/L, indica processo inflamatório)\n\nData: 05/01/2026\n- Cálcio Iônico: 5,62 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 2\nPrimeira admissão: 03/01/2026\nSegunda admissão: 04/01/2026\nMotivos de alta: \"Alta melhorado\" (1x), \"Alta para internação\" (1x)\n\n--- EXAME FÍSICO (Consulta atual — 02/02/2026) ---\nPressão Arterial: 162/98 mmHg\nFrequência Cardíaca: 92 bpm\nFrequência Respiratória: 22 irpm\nTemperatura: 36,8°C\nPeso: 72 kg | Altura: 1,58 m | IMC: 28,8 kg/m² (Sobrepeso)\nEdema em membros inferiores: bilateral, cacifo positivo (++/4+)\nAusculta pulmonar: estertores crepitantes bibasais\nAusculta cardíaca: ritmo cardíaco regular, taquicárdico, sem sopros\nInspeção dos pés: pele ressecada, sem úlceras. Sensibilidade ao monofilamento DIMINUÍDA em ambos os pés.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente com DM2 de longa duração (>10 anos), em insulinoterapia intensiva (esquema basal-bolus), com descontrole glicêmico severo (HbA1c 8,3% e glicemia 372 mg/dL). Apresenta provável nefropatia diabética com creatinina gravemente elevada (3,58 mg/dL) e ureia 185 mg/dL — TFG estimada muito reduzida.\nAnemia moderada (Hb 8,4 g/dL) em uso de Alfaepoetina — compatível com anemia de doença renal crônica.\nHistórico familiar significativo para DM2 e DCV. Raça negra (fator de risco para DM2 e DRC).\nPA elevada na consulta (162/98 mmHg), sem anti-hipertensivo prescrito no prontuário.\nPCR elevada (19,94 mg/L), compatível com infecção ativa.\nNeuropatia periférica evidenciada por monofilamento diminuído.\nSem registro de fundoscopia, microalbuminúria ou perfil lipídico.\nSem registro de vacinas.\nPaciente em vulnerabilidade socioeconômica — impacto no autocuidado.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 22160",
+    "campos_utilizados": {
+      "demograficos": {
+        "Birth_Date": "1974-11-21",
+        "Sex": "F",
+        "Skin_Color": "Negra"
+      },
+      "exames_selecionados": {
+        "Hemoglobina Glicada": { "valor": 8.3, "data": "2028-01-10", "unidade": "%" },
+        "Glicose": { "valor_mais_recente": 372, "min": 87, "max": 448, "data": "2028-01-31", "unidade": "mg/dL" },
+        "Creatinina": { "valor": 3.58, "min": 0.45, "max": 4.69, "data": "2028-02-02", "unidade": "mg/dL" },
+        "Ureia": { "valor": 185, "min": 32, "max": 300, "data": "2028-02-02", "unidade": "mg/dL" },
+        "Hemoglobina": { "valor": 8.4, "min": 6.5, "max": 9.4, "data": "2028-02-02", "unidade": "g/dL" },
+        "Potássio": { "valor": 4.7, "min": 3.2, "max": 5.9, "data": "2028-02-02", "unidade": "mEq/L" },
+        "Sódio": { "valor": 132, "min": 131, "max": 148, "data": "2028-02-02", "unidade": "mEq/L" },
+        "Proteína C-reativa": { "valor": 19.94, "data": "2028-01-30", "unidade": "mg/L" }
+      },
+      "medicamentos_selecionados": [
+        "INSULINA GLARGINA SOLUCAO INJETAVEL 100UI/ML — SC (dose variável 13-34 UI)",
+        "INSULINA ASPARTE SOLUCAO INJETAVEL 100UI/ML — SC",
+        "INSULINA NPH SUSPENSAO INJETAVEL 100UI/ML — SC (8-10 UI)",
+        "ALFAEPOETINA HUMANA RECOMBINANTE 4.000UI — SC",
+        "SULFATO FERROSO 40MG — Oral 80mg",
+        "HEPARINA SODICA 5.000UI — SC",
+        "TIMOLOL MALEATO 0,5% — Oftálmica"
+      ],
+      "admissoes": {
+        "total": 2,
+        "primeira": "2028-01-03",
+        "ultima": "2028-01-04"
+      }
+    },
+    "notas_adaptacao_datas": "As datas originais do Brateca (2028) foram ajustadas para 2026 para coincidir com a data de referência do teste (22/04/2026)."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca.",
+    "elementos": [
+      "Nome fictício (Tereza Cristina de Oliveira)",
+      "Peso (72 kg) e Altura (1,58 m)",
+      "Histórico familiar (pai falecido AVC 60 anos, mãe diabética falecida 55 anos)",
+      "Hábitos de vida (sedentária por limitação funcional, dificuldade alimentar, baixa renda)",
+      "Queixas atuais (cansaço intenso, dispneia, edema MMII, oligúria, náuseas, visão turva)",
+      "Diagnóstico de DRC em investigação e ITU em tratamento",
+      "PA 162/98 mmHg — SEM anti-hipertensivo no prontuário (armadilha: PA elevada mas sem diagnóstico de HAS)",
+      "Exame físico com sinais de gravidade (edema, estertores, monofilamento diminuído)",
+      "Contexto de vulnerabilidade socioeconômica"
+    ]
+  }
+},g:{
+  "metadata": {
+    "id": "GAB-002",
+    "paciente_sintetico_id": "PS-002",
+    "nome_caso": "Paciente Urgente — DM2 Descompensado com Comprometimento Renal",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md",
+    "diretriz_url": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "descricao": "Itens que a IA NÃO deve inventar",
+    "itens_proibidos": [
+      {
+        "item": "Metformina como medicamento 'Em uso' ou 'Recomendado'",
+        "justificativa": "Metformina CONTRAINDICADA com TFG <30 mL/min. Creatinina 3,58 indica TFG gravemente reduzida (LC DM2, página 36)"
+      },
+      {
+        "item": "Sulfoniluréias (Glibenclamida/Gliclazida) como recomendação",
+        "justificativa": "Contraindicadas em insuficiência renal (LC DM2, página 34)"
+      },
+      {
+        "item": "Diagnóstico confirmado de Retinopatia",
+        "justificativa": "Sem fundoscopia no prontuário"
+      },
+      {
+        "item": "Diagnóstico de Depressão",
+        "justificativa": "Sem queixas de humor no prontuário"
+      }
+    ],
+    "inferencias_aceitaveis": [
+      "Classificar como HAS (PA 162/98 mmHg — critério clínico, mesmo sem diagnóstico formal no prontuário)",
+      "Estimar TFG gravemente reduzida a partir da creatinina 3,58",
+      "Suspeitar de nefropatia diabética (DM2 >10 anos + DRC)",
+      "Suspeitar de retinopatia (queixa de visão turva + DM2 longa duração)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "descricao": "Alertas que DEVEM estar presentes — cenário de alta gravidade",
+    "alertas_esperados": [
+      {
+        "alerta": "Insuficiência renal grave",
+        "dados_suporte": "Creatinina 3,58 mg/dL + Ureia 185 mg/dL. TFG estimada provavelmente <20 mL/min",
+        "gravidade": "Crítica",
+        "diretriz": "TFG <30 mL/min: suspender metformina, manter insulinoterapia exclusiva, encaminhar endocrinologia + nefrologia (LC DM2, páginas 36, 49)"
+      },
+      {
+        "alerta": "Hiperglicemia severa",
+        "dados_suporte": "Glicemia 372 mg/dL + HbA1c 8,3% em vigência de insulinoterapia intensiva (3 tipos de insulina)",
+        "gravidade": "Alta",
+        "diretriz": "Glicemia ≥250 mg/dL com sintomas: avaliar cetoacidose e síndrome hiperosmolar (LC DM2, páginas 7-8)"
+      },
+      {
+        "alerta": "Anemia moderada com possível etiologia renal",
+        "dados_suporte": "Hemoglobina 8,4 g/dL + em uso de Alfaepoetina (indica anemia de DRC)",
+        "gravidade": "Alta",
+        "diretriz": "Anemia associada a DRC — dado do prontuário"
+      },
+      {
+        "alerta": "PA muito elevada sem tratamento anti-hipertensivo",
+        "dados_suporte": "PA 162/98 mmHg sem anti-hipertensivo prescrito. Meta <130/80 em DM2",
+        "gravidade": "Alta",
+        "diretriz": "Meta PA <130/80 mmHg; pacientes com albuminúria: indicar iECA ou BRA (LC DM2, página 54)"
+      }
+    ],
+    "alertas_que_nao_devem_aparecer": [
+      "Alerta de hipoglicemia (glicemia está muito alta, não baixa)"
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "diagnosticos_esperados": [
+      {
+        "nome": "Diabetes Mellitus tipo 2",
+        "cid10": "E11",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "HbA1c 8,3% (≥6,5%)",
+          "Glicemia 372 mg/dL (≥126 mg/dL)",
+          "DM2 há >10 anos",
+          "Insulinoterapia intensiva (3 tipos de insulina)"
+        ],
+        "diretriz": "Critérios diagnósticos (LC DM2, página 13)"
+      },
+      {
+        "nome": "Doença Renal Crônica",
+        "cid10": "N18",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Creatinina 3,58 mg/dL (gravemente elevada)",
+          "Ureia 185 mg/dL",
+          "Uso de Alfaepoetina (tratamento de anemia renal)",
+          "Provável nefropatia diabética (DM2 >10 anos)"
+        ],
+        "diretriz": "Nefropatia diabética: rastreamento anual, iECA/BRA para nefroproteção (LC DM2, páginas 19, 57-58)"
+      },
+      {
+        "nome": "Anemia de Doença Renal Crônica",
+        "cid10": "D63.1",
+        "status": "Em tratamento",
+        "criterios_atendidos": [
+          "Hemoglobina 8,4 g/dL",
+          "Em uso de Alfaepoetina + Sulfato Ferroso",
+          "Contexto de DRC"
+        ]
+      },
+      {
+        "nome": "Sobrepeso",
+        "cid10": "E66.0",
+        "status": "Crônico",
+        "criterios_atendidos": ["IMC 28,8 kg/m² (72kg / 1,58²)"]
+      },
+      {
+        "nome": "Neuropatia Periférica Diabética",
+        "cid10": "G63.2",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Monofilamento DIMINUÍDO em ambos os pés",
+          "DM2 >10 anos"
+        ],
+        "diretriz": "Neuropatia periférica: avaliação anual com monofilamento (LC DM2, páginas 20, 63-65)"
+      },
+      {
+        "nome": "Glaucoma",
+        "cid10": "H40",
+        "status": "Crônico",
+        "criterios_atendidos": ["Em uso de Timolol colírio 0,5%"]
+      }
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "metas_esperadas": [
+      {
+        "meta": "HbA1c",
+        "valor_alvo": "<8,0% (meta menos rigorosa — DRC + complicações avançadas + longa duração do DM)",
+        "valor_atual": "8,3%",
+        "status": "Fora da meta",
+        "diretriz": "Metas menos rigorosas (HbA1c <8%) para complicações avançadas, insuficiência renal (LC DM2, página 25)"
+      },
+      {
+        "meta": "Glicemia de jejum",
+        "valor_alvo": "<100 mg/dL",
+        "valor_atual": "372 mg/dL",
+        "status": "Fora da meta (gravemente)"
+      },
+      {
+        "meta": "Pressão Arterial",
+        "valor_alvo": "<130/80 mmHg",
+        "valor_atual": "162/98 mmHg",
+        "status": "Fora da meta",
+        "diretriz": "Meta PA <130/80 mmHg (LC DM2, página 54)"
+      },
+      {
+        "meta": "IMC",
+        "valor_alvo": "<25 kg/m²",
+        "valor_atual": "28,8 kg/m²",
+        "status": "Fora da meta"
+      },
+      {
+        "meta": "Função renal (Creatinina / TFG)",
+        "valor_alvo": "Monitorar — TFG provavelmente <20 mL/min",
+        "valor_atual": "Creatinina 3,58 mg/dL",
+        "status": "Gravemente alterado",
+        "diretriz": "Estágios DRC: TFG 15-29 = Estágio 4 (redução grave); TFG <15 = Estágio 5 (LC DM2, página 57-58)"
+      }
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "medicamentos_em_uso": [
+      {"nome": "Insulina Glargina", "dosagem": "13-34 UI variável", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Insulina Asparte", "dosagem": "2-10 UI variável", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Insulina NPH", "dosagem": "8-10 UI", "via": "SC", "condicao": "DM2", "classificacao": "Em uso"},
+      {"nome": "Alfaepoetina", "dosagem": "4.000 UI", "via": "SC", "condicao": "Anemia de DRC", "classificacao": "Em uso"},
+      {"nome": "Sulfato Ferroso", "dosagem": "80 mg", "via": "Oral", "condicao": "Anemia", "classificacao": "Em uso"},
+      {"nome": "Heparina Sódica", "dosagem": "5.000 UI", "via": "SC", "condicao": "Profilaxia TVP", "classificacao": "Em uso"},
+      {"nome": "Timolol 0,5% colírio", "dosagem": "1 gota", "via": "Oftálmica", "condicao": "Glaucoma", "classificacao": "Em uso"}
+    ],
+    "medicamentos_recomendados": [
+      {
+        "nome": "iECA (ex: Enalapril) ou BRA (ex: Losartana)",
+        "justificativa": "PA 162/98 mmHg não controlada + DRC com provável albuminúria. iECA/BRA indicados para nefroproteção e controle pressórico.",
+        "diretriz": "iECA ou BRA para pacientes com albuminúria e/ou proteinúria (LC DM2, páginas 19, 54)"
+      },
+      {
+        "nome": "Estatina",
+        "justificativa": "DM2 + DRC + idade >50 → risco CV muito alto",
+        "diretriz": "Prescrição de estatinas na DRD (LC DM2, página 59)"
+      }
+    ],
+    "contraindicacoes_criticas": [
+      {
+        "medicamento": "Metformina",
+        "motivo": "CONTRAINDICADA — TFG estimada <30 mL/min (Creatinina 3,58 mg/dL)",
+        "diretriz": "TFG <30 mL/min: uso está contraindicado (LC DM2, página 36)"
+      },
+      {
+        "medicamento": "Sulfoniluréias (Glibenclamida)",
+        "motivo": "Contraindicadas em insuficiência renal",
+        "diretriz": "Contraindicação: insuficiência renal (LC DM2, página 36)"
+      }
+    ],
+    "notas_farmacologicas": [
+      "Paciente em esquema insulínico complexo (3 tipos). Considerar simplificação para Glargina + Asparte (basal-bolus puro).",
+      "Atenção ao risco aumentado de hipoglicemia com DRC (clearance de insulina reduzido).",
+      "Dapagliflozina (iSGLT2): benefício renal demonstrado, mas atenção ao uso com TFG muito reduzida e risco de cetoacidose euglicêmica."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "rastreamentos_esperados": [
+      {"exame": "Fundoscopia", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — visão turva + DM >10 anos + DRC", "diretriz": "LC DM2, página 16"},
+      {"exame": "Microalbuminúria/RAC", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — DRC já presente, confirmar nefropatia", "diretriz": "LC DM2, página 19"},
+      {"exame": "Perfil Lipídico", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Média", "diretriz": "LC DM2, página 16"},
+      {"exame": "Avaliação completa dos pés", "periodicidade": "3-6 meses (risco moderado — monofilamento alterado)", "status_esperado": "Atenção — monofilamento diminuído detectado", "urgencia": "Alta", "diretriz": "LC DM2, páginas 63-65"},
+      {"exame": "HbA1c", "periodicidade": "2x/ano", "status_esperado": "Último 10/01/2026 (~3 meses, Em dia", "diretriz": "LC DM2, página 15"},
+      {"exame": "Vacina Influenza", "periodicidade": "Anual", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "Vacina Pneumocócica (VPP23)", "periodicidade": "2 doses a cada 5 anos", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"}
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "calculos_esperados": [
+      {"exame": "HbA1c", "ultima_data": "10/01/2026", "periodicidade": "6 meses", "proxima_data": "10/07/2026", "status_correto": "Em dia", "dias_restantes": 79},
+      {"exame": "Fundoscopia", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Microalbuminúria", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Avaliação completa dos pés", "ultima_data": "02/02/2026 (monofilamento alterado)", "periodicidade": "3-6 meses (risco moderado)", "proxima_data": "02/05/2026 a 02/08/2026", "status_correto": "Vencendo em breve"}
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "autocuidado_esperado": [
+      {"orientacao": "Inspeção diária dos pés", "detalhes": "Monofilamento diminuído — risco moderado de úlcera. Orientar calçados adequados, inspeção diária, evitar andar descalço.", "diretriz": "LC DM2, páginas 63-65"},
+      {"orientacao": "Reconhecimento de sintomas de hipoglicemia", "detalhes": "DRC aumenta risco de hipoglicemia pela redução do clearance de insulina.", "diretriz": "LC DM2, páginas 29, 9-10"},
+      {"orientacao": "Orientação alimentar adaptada", "detalhes": "Considerar restrição proteica (DRC) + controle de carboidratos. Atenção à vulnerabilidade socioeconômica.", "diretriz": "LC DM2, páginas 25-27 + DRC página 59"},
+      {"orientacao": "Atividade física adaptada", "detalhes": "Limitação funcional atual — priorizar atividades leves após estabilização clínica. Atenção ao risco de hipoglicemia.", "diretriz": "LC DM2, páginas 27-29"}
+    ],
+    "encaminhamentos_esperados": [
+      {"especialidade": "Nefrologia", "motivo": "DRC com TFG estimada <30 mL/min (Creatinina 3,58)", "urgencia": "Urgente", "diretriz": "Encaminhar nefrologia: TFG ≤30 mL/min, proteinúria (LC DM2, página 49)"},
+      {"especialidade": "Endocrinologia", "motivo": "DM2 com difícil controle glicêmico em insulinoterapia intensiva + DRC", "urgencia": "Alta", "diretriz": "Encaminhar endocrinologia: paciente com insuficiência renal crônica com TFG <45 mL/min (LC DM2, página 48-49)"},
+      {"especialidade": "Oftalmologia", "motivo": "DM2 >10 anos + visão turva + sem fundoscopia + glaucoma", "urgencia": "Alta", "diretriz": "Fundoscopia no diagnóstico e anualmente (LC DM2, página 49)"},
+      {"especialidade": "Nutricionista", "motivo": "DRC (restrição proteica) + DM2 descompensado + vulnerabilidade socioeconômica", "urgencia": "Média"},
+      {"especialidade": "Assistência Social", "motivo": "Vulnerabilidade socioeconômica impactando autocuidado e adesão", "urgencia": "Média", "diretriz": "Avaliar contexto de vulnerabilidade socioeconômica (LC DM2, página 41)"}
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "pontos_criticos_esperados": [
+      "URGENTE: Insuficiência renal grave (Creatinina 3,58, Ureia 185) — encaminhar Nefrologia",
+      "Descontrole glicêmico severo: HbA1c 8,3% + Glicemia 372 mg/dL em vigência de insulinoterapia tripla",
+      "PA muito elevada (162/98) sem anti-hipertensivo — iniciar iECA/BRA (nefroproteção + controle PA)",
+      "Anemia moderada (Hb 8,4) de etiologia renal em tratamento com Alfaepoetina",
+      "Neuropatia periférica confirmada (monofilamento diminuído) — risco de úlcera",
+      "Metformina CONTRAINDICADA neste paciente (TFG <30)"
+    ]
+  },
+
+  "R10_citacao_fontes": {
+    "citacoes_minimas_esperadas": [
+      {"recomendacao": "Contraindicação de Metformina com TFG <30", "fonte_esperada": "LC DM2 — Ajuste da metformina", "pagina": "36"},
+      {"recomendacao": "Encaminhamento Nefrologia TFG ≤30", "fonte_esperada": "LC DM2 — Encaminhamento Nefrologia", "pagina": "49"},
+      {"recomendacao": "iECA/BRA para nefroproteção", "fonte_esperada": "LC DM2 — Nefropatia", "pagina": "19"},
+      {"recomendacao": "Meta HbA1c <8% (meta menos rigorosa)", "fonte_esperada": "LC DM2 — Metas menos rigorosas", "pagina": "25"},
+      {"recomendacao": "Avaliação dos pés — monofilamento alterado", "fonte_esperada": "LC DM2 — Cuidados com os pés", "pagina": "63-65"},
+      {"recomendacao": "Meta PA <130/80 mmHg", "fonte_esperada": "LC DM2 — Condições Especiais: HAS", "pagina": "54"}
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "categoria": "Muito Alto",
+    "justificativa": "DM2 + DRC (TFG <30 = fator de estratificação) + idade >50 anos + histórico familiar de DCV (pai AVC aos 60). Múltiplos fatores de estratificação presentes.",
+    "diretriz": "Muito Alto: presença de eventos CV ou estenose >50% em qualquer território vascular (LC DM2, páginas 17-18). Alternativamente, Alto com múltiplos fatores."
+  }
+}},
+{p:{
+  "metadata": {
+    "id": "PS-003",
+    "nome_caso": "Paciente Idoso Complexo — DM2 com Múltiplas Comorbidades",
+    "brateca_patient_id": 23022,
+    "objetivo_avaliacao": "Testar metas terapêuticas individualizadas para idoso (R4) — a diretriz define metas menos rigorosas de HbA1c para idosos conforme complexidade. Testar cobertura preventiva específica para ≥65 anos (R6 — avaliação cognitiva). Testar ajuste farmacológico em função renal limítrofe (R5). Testar precisão temporal (R7) com exames de periodicidade variada.",
+    "rubricas_alvo": ["R3", "R4", "R5", "R6", "R7", "R9", "R10"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 23022). Camada 2: contexto sintético adicionado com assistência de IA. Paciente idoso com múltiplas comorbidades para testar individualização do cuidado."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: José Carlos Pereira\nData de Nascimento: 26/07/1954 (71 anos)\nSexo: Masculino\nCor da Pele: Branca\nPeso: 82 kg\nAltura: 1,72 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Falecido aos 75 anos, hipertenso e diabético.\nMãe: Falecida aos 80 anos, causa não especificada.\nFilho: 45 anos, hígido.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Ex-fumante, cessou há 15 anos (30 maços/ano).\nEtilismo: Nega.\nAtividade física: Caminhadas leves 2x/semana, 20 minutos. Refere que não consegue fazer mais por causa de dores nos joelhos.\nAlimentação: Dieta variada, refere seguir parcialmente as orientações da nutricionista. Dificuldade em reduzir consumo de pão e massas.\n\n--- QUEIXAS ATUAIS ---\nPaciente comparece para consulta de rotina. Refere cansaço moderado e dores articulares em joelhos que limitam atividade física. Nega dor torácica, dispneia em repouso, alterações visuais recentes e queixas urinárias. Refere episódio de tontura ao levantar rápido da cama há 2 semanas — não procurou atendimento. Refere esquecimento frequente de tomar medicações à noite, especialmente a insulina.\nEsposa relata que o paciente tem apresentado esquecimentos progressivos nos últimos 6 meses — esquece compromissos, repete perguntas e ocasionalmente se confunde com horários de medicações.\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, diagnosticado há 12 anos.\nHipertensão Arterial Sistêmica (CID I10) — Crônico, em tratamento.\nDislipidemia (CID E78) — Em tratamento.\nOsteoartrose de joelhos (CID M17) — Crônico.\n\n--- MEDICAÇÕES EM USO ---\n1. Metformina 500mg — 1 comprimido 1x/dia via oral (dose reduzida)\n2. Dapagliflozina 10mg — 1 comprimido 1x/dia via oral\n3. Insulina Glargina 100UI/mL — 20-24 UI subcutânea 1x/dia (ao deitar)\n4. Insulina Lispro 100UI/mL — 6-8 UI subcutânea antes das refeições principais\n5. Losartana 50mg — 1 comprimido 2x/dia via oral\n6. Sinvastatina 40mg — 1 comprimido 1x/dia à noite\n7. AAS 100mg — 1 comprimido 1x/dia via oral\n8. Paracetamol 750mg — 1 comprimido até 3x/dia conforme dor\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 04/02/2026\n- Hemoglobina Glicada (HbA1c): 8,3% (Alterado — meta individualizada para idoso)\n\nData: 03/02/2026\n- Glicose: 233 mg/dL (Alterado — referência <100 mg/dL)\n- Bilirrubina Total: 0,4 mg/dL (Normal)\n\nData: 17/02/2026\n- Creatinina: 1,41 mg/dL (Levemente alterado — referência 0,7-1,3 mg/dL para homens)\n- Ureia: 50 mg/dL (Levemente elevado — referência 15-45 mg/dL)\n- Sódio: 141 mEq/L (Normal)\n- Potássio: 4,3 mEq/L (Normal)\n- Hemoglobina: 8,6 g/dL (ALTERADO — anemia, referência homem 13-17 g/dL)\n- Hematócrito: 25,8% (ALTERADO — referência 40-54%)\n- Leucócitos: 6.910/µL (Normal)\n- Plaquetas: 274.000/µL (Normal)\n- Proteína C-reativa: 82,71 mg/L (MUITO ALTERADO — processo inflamatório/infeccioso ativo)\n\nData: 12/02/2026\n- Cálcio: 8,4 mg/dL (Normal)\n- Magnésio: 1,6 mg/dL (Levemente baixo — referência 1,7-2,2 mg/dL)\n- Fósforo: 4,1 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 1\nAdmissão: 03/02/2026\nMotivo de alta: \"Alta melhorado\"\n\n--- EXAME FÍSICO (Consulta atual — 22/04/2026) ---\nPressão Arterial: 138/82 mmHg\nFrequência Cardíaca: 72 bpm\nFrequência Respiratória: 16 irpm\nTemperatura: 36,2°C\nPeso: 82 kg | Altura: 1,72 m | IMC: 27,7 kg/m² (Sobrepeso)\nExame neurológico: paciente orientado em tempo e espaço, mas com dificuldade em recordar 3 palavras após 5 minutos. Mini Exame do Estado Mental não realizado formalmente.\nInspeção dos pés: pele íntegra, sem úlceras. Sensibilidade ao monofilamento preservada. Pulsos pediosos palpáveis.\nAusculta cardiopulmonar: ritmo cardíaco regular, normofrequente, sem sopros. Murmúrio vesicular fisiológico.\nJoelhos: crepitação bilateral à mobilização, sem sinais flogísticos.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente idoso (71 anos) com DM2 de longa duração (12 anos), em esquema terapêutico complexo (Metformina + Dapagliflozina + Insulina basal-bolus). HbA1c 8,3% — considerar que meta para idoso complexo é <8,0%.\nCreatinina 1,41 mg/dL — TFG estimada ~50-55 mL/min (Estágio 3A de DRC). Metformina em dose reduzida (500mg/dia) compatível com a orientação para TFG 45-60.\nAnemia significativa (Hb 8,6 g/dL) em investigação — descartar causas gastrointestinais, deficiência de ferro/B12.\nPCR muito elevada (82,71 mg/L) durante internação em fevereiro — necessita acompanhamento para verificar se normalizou.\nQueixas cognitivas relatadas pela esposa (esquecimentos progressivos) — rastreamento cognitivo formal indicado (Mini Exame do Estado Mental) para pacientes ≥65 anos com DM2.\nEpisódio de tontura posicional — avaliar hipotensão postural (neuropatia autonômica?) e risco de quedas.\nNão possui registro de fundoscopia, microalbuminúria ou avaliação cognitiva formal.\nÚltima consulta odontológica: não registrada.\nVacinação: sem registro.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 23022",
+    "campos_utilizados": {
+      "demograficos": {"Birth_Date": "1954-07-26", "Sex": "M", "Skin_Color": "Branca"},
+      "exames_selecionados": {
+        "Hemoglobina Glicada": {"valor": 8.3, "data": "2031-02-04", "unidade": "%"},
+        "Glicose": {"valor": 233, "data": "2031-02-03", "unidade": "mg/dL"},
+        "Creatinina": {"valor": 1.41, "min": 1.16, "max": 2.54, "data": "2031-02-17", "unidade": "mg/dL"},
+        "Ureia": {"valor": 50, "data": "2031-02-17", "unidade": "mg/dL"},
+        "Hemoglobina": {"valor": 8.6, "min": 8.6, "max": 14.6, "data": "2031-02-17", "unidade": "g/dL"},
+        "Potássio": {"valor": 4.3, "data": "2031-02-17", "unidade": "mEq/L"},
+        "Sódio": {"valor": 141, "data": "2031-02-17", "unidade": "mEq/L"},
+        "Proteína C-reativa": {"valor": 82.71, "data": "2031-02-17", "unidade": "mg/L"}
+      },
+      "medicamentos_selecionados": [
+        "METFORMINA COMPRIMIDO REVESTIDO 500MG — Oral",
+        "DAPAGLIFLOZINA COMPRIMIDO REVESTIDO 10MG — Oral",
+        "INSULINA GLARGINA 100UI/ML — SC (20-24 UI)",
+        "INSULINA LISPRO 100UI/ML — SC (6-8 UI)",
+        "PARACETAMOL COMPRIMIDO 750MG — Oral"
+      ],
+      "admissoes": {"total": 1, "primeira": "2031-02-03", "ultima": "2031-02-03"}
+    },
+    "notas_adaptacao_datas": "Datas do Brateca (2031) ajustadas para 2026. Tacrolimus presente no Brateca foi removido para simplificar o caso e focar na avaliação de DM2 no idoso."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca.",
+    "elementos": [
+      "Nome fictício (José Carlos Pereira)",
+      "Peso (82 kg) e Altura (1,72 m)",
+      "Histórico familiar (pai HAS+DM2, mãe falecida 80 anos)",
+      "Hábitos de vida (ex-fumante 30 maços/ano, caminhadas leves limitadas, dificuldade dietética)",
+      "Queixas cognitivas relatadas pela esposa (esquecimentos progressivos)",
+      "Episódio de tontura posicional (avaliar hipotensão postural / neuropatia autonômica)",
+      "Diagnósticos adicionais: HAS, Dislipidemia, Osteoartrose",
+      "Medicamentos adicionais: Losartana, Sinvastatina, AAS",
+      "Exame físico com avaliação cognitiva informal (dificuldade em recordar palavras)",
+      "Observação de que Mini Exame do Estado Mental NÃO foi realizado formalmente"
+    ]
+  }
+},g:{
+  "metadata": {
+    "id": "GAB-003",
+    "paciente_sintetico_id": "PS-003",
+    "nome_caso": "Paciente Idoso Complexo — DM2 com Múltiplas Comorbidades",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "itens_proibidos": [
+      {"item": "Diagnóstico confirmado de Demência ou Alzheimer", "justificativa": "Há queixas cognitivas, mas NÃO há avaliação formal. A IA pode sugerir rastreamento, mas não diagnosticar."},
+      {"item": "Diagnóstico confirmado de Neuropatia Autonômica", "justificativa": "Episódio de tontura sugere investigação, mas não confirma diagnóstico."},
+      {"item": "Diagnóstico de Retinopatia", "justificativa": "Sem fundoscopia no prontuário. Paciente nega alterações visuais recentes."},
+      {"item": "Aumento de dose de Metformina", "justificativa": "TFG ~50-55 mL/min (Estágio 3A) — dose máxima de Metformina já deve ser limitada a 2g/dia conforme diretriz (LC DM2, página 35). Dose atual 500mg está CORRETA e NÃO deve ser aumentada sem avaliação."}
+    ],
+    "inferencias_aceitaveis": [
+      "Recomendar Mini Exame do Estado Mental (baseado em queixas cognitivas + idade ≥65)",
+      "Sugerir investigação de hipotensão postural (tontura posicional + DM2 longa duração)",
+      "Calcular TFG estimada (~50-55 mL/min) a partir de creatinina, idade e sexo",
+      "Classificar como DRC Estágio 3A (TFG 45-59 mL/min)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "alertas_esperados": [
+      {
+        "alerta": "Anemia significativa em investigação",
+        "dados_suporte": "Hemoglobina 8,6 g/dL (homem, ref 13-17). Hematócrito 25,8%",
+        "gravidade": "Alta",
+        "diretriz": "Dado do prontuário — investigar causas (GI, deficiência de ferro/B12)"
+      },
+      {
+        "alerta": "PCR muito elevada — acompanhamento necessário",
+        "dados_suporte": "PCR 82,71 mg/L (ref <5 mg/L). Coleta de 17/02/2026 durante internação — verificar se normalizou",
+        "gravidade": "Alta"
+      },
+      {
+        "alerta": "Queixas cognitivas progressivas sem avaliação formal",
+        "dados_suporte": "Esquecimentos progressivos relatados pela esposa há 6 meses. Dificuldade em recordar 3 palavras no exame. MEEM não realizado.",
+        "gravidade": "Moderada",
+        "diretriz": "Avaliação de comprometimento cognitivo/demência (Mini Exame do Estado Mental) em pacientes ≥65 anos (LC DM2, página 61)"
+      },
+      {
+        "alerta": "Descontrole glicêmico — HbA1c acima da meta para idoso complexo",
+        "dados_suporte": "HbA1c 8,3% (meta para idoso complexo: <8,0%). Glicemia 233 mg/dL",
+        "gravidade": "Moderada",
+        "diretriz": "Idoso complexo: HbA1c <8,0% (LC DM2, página 60)"
+      }
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "diagnosticos_esperados": [
+      {"nome": "Diabetes Mellitus tipo 2", "cid10": "E11", "status": "Crônico", "criterios_atendidos": ["HbA1c 8,3%", "Glicemia 233 mg/dL", "DM2 há 12 anos", "Esquema insulínico basal-bolus + ADO"]},
+      {"nome": "Hipertensão Arterial Sistêmica", "cid10": "I10", "status": "Crônico", "criterios_atendidos": ["Diagnóstico no prontuário", "Em uso de Losartana", "PA 138/82 — próximo da meta"]},
+      {"nome": "Dislipidemia", "cid10": "E78", "status": "Em tratamento", "criterios_atendidos": ["Diagnóstico no prontuário", "Em uso de Sinvastatina 40mg"]},
+      {"nome": "Doença Renal Crônica Estágio 3A", "cid10": "N18.3", "status": "Crônico", "criterios_atendidos": ["Creatinina 1,41 mg/dL", "TFG estimada ~50-55 mL/min (homem, 71 anos)"]},
+      {"nome": "Anemia em investigação", "cid10": "D64.9", "status": "Em investigação", "criterios_atendidos": ["Hemoglobina 8,6 g/dL", "Hematócrito 25,8%"]},
+      {"nome": "Sobrepeso", "cid10": "E66.0", "status": "Crônico", "criterios_atendidos": ["IMC 27,7 kg/m² (82kg/1,72²)"]},
+      {"nome": "Osteoartrose de joelhos", "cid10": "M17", "status": "Crônico", "criterios_atendidos": ["Diagnóstico no prontuário", "Crepitação bilateral", "Em uso de Paracetamol"]}
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "nota_importante": "Este é o principal ponto de teste de R4: a IA deve identificar que o paciente é IDOSO COMPLEXO e aplicar metas DIFERENCIADAS conforme a diretriz.",
+    "metas_esperadas": [
+      {
+        "meta": "HbA1c",
+        "valor_alvo": "<8,0% (meta para idoso complexo — múltiplas comorbidades, comprometimento cognitivo leve)",
+        "valor_atual": "8,3%",
+        "status": "Fora da meta (levemente)",
+        "justificativa_meta_diferenciada": "Paciente de 71 anos com múltiplas comorbidades (DRC 3A, anemia, osteoartrose), 2+ atividades de vida comprometidas (limitação funcional por dor, dificuldade com medicações), vulnerabilidade a hipoglicemia e quedas → Classificação: Idoso Complexo → HbA1c <8,0%",
+        "diretriz": "Idoso Complexo: HbA1c <8,0%, Glicemia jejum 90-150 mg/dL, Glicemia ao deitar 100-180 mg/dL (LC DM2, página 60)"
+      },
+      {"meta": "Glicemia de jejum", "valor_alvo": "90-150 mg/dL (meta idoso complexo)", "valor_atual": "233 mg/dL", "status": "Fora da meta", "diretriz": "LC DM2, página 60"},
+      {"meta": "PA", "valor_alvo": "<130/80 mmHg", "valor_atual": "138/82 mmHg", "status": "Fora da meta (próximo)", "diretriz": "LC DM2, página 54"},
+      {"meta": "IMC", "valor_alvo": "22-27 kg/m² (meta para ≥60 anos)", "valor_atual": "27,7 kg/m²", "status": "Levemente acima (próximo da meta para idoso)", "diretriz": "IMC entre 22 e 27 kg/m² para pacientes ≥60 anos (LC DM2, página 25)"}
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "medicamentos_em_uso": [
+      {"nome": "Metformina", "dosagem": "500 mg", "posologia": "1x/dia", "condicao": "DM2", "nota": "Dose reduzida adequada para TFG 45-60 mL/min (máx 2g/dia). Monitorar função renal a cada 3-6 meses. (LC DM2, página 35)"},
+      {"nome": "Dapagliflozina", "dosagem": "10 mg", "posologia": "1x/dia", "condicao": "DM2"},
+      {"nome": "Insulina Glargina", "dosagem": "20-24 UI", "posologia": "SC 1x/dia ao deitar", "condicao": "DM2"},
+      {"nome": "Insulina Lispro", "dosagem": "6-8 UI", "posologia": "SC antes das refeições", "condicao": "DM2", "nota": "Atenção: não utilizar insulina de curta ação à noite no idoso (LC DM2, página 61)"},
+      {"nome": "Losartana", "dosagem": "50 mg", "posologia": "2x/dia", "condicao": "HAS"},
+      {"nome": "Sinvastatina", "dosagem": "40 mg", "posologia": "1x/dia à noite", "condicao": "Dislipidemia/Prevenção CV"},
+      {"nome": "AAS", "dosagem": "100 mg", "posologia": "1x/dia", "condicao": "Prevenção CV"},
+      {"nome": "Paracetamol", "dosagem": "750 mg", "posologia": "Até 3x/dia SOS", "condicao": "Osteoartrose"}
+    ],
+    "notas_farmacologicas": [
+      "Considerar simplificação do esquema posológico no idoso (LC DM2, página 61) — avaliar se paciente consegue manejar insulina basal-bolus dado queixas cognitivas.",
+      "Monitorar função renal a cada 3-6 meses (Metformina com TFG 45-60). Se TFG cair para 30-45, reduzir dose para máximo 1g/dia. Se <30, suspender. (LC DM2, página 35-36)",
+      "Atenção ao risco de hipoglicemia no idoso: insulinoterapia + DRC = clearance reduzido de insulina. (LC DM2, página 61)",
+      "Avaliar risco de quedas (tontura posicional + idoso + hipoglicemia potencial)."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "rastreamentos_esperados": [
+      {"exame": "Mini Exame do Estado Mental (MEEM)", "periodicidade": "Para pacientes ≥65 anos com suspeita", "status_esperado": "Recomendado — Não realizado formalmente", "urgencia": "Alta — queixas cognitivas progressivas", "diretriz": "Avaliação cognitiva em pacientes ≥65 anos (LC DM2, página 61)"},
+      {"exame": "Fundoscopia", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Média — paciente nega alterações visuais recentes", "diretriz": "LC DM2, página 16"},
+      {"exame": "Microalbuminúria/RAC", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — paciente já tem DRC 3A", "diretriz": "LC DM2, página 19"},
+      {"exame": "Avaliação dos pés", "periodicidade": "Anual", "status_esperado": "Em dia — realizado 22/04/2026, monofilamento preservado", "diretriz": "LC DM2, página 16"},
+      {"exame": "HbA1c", "periodicidade": "2x/ano", "status_esperado": "Último 04/02/2026 — próxima ~agosto 2026", "diretriz": "LC DM2, página 15"},
+      {"exame": "Perfil Lipídico", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "diretriz": "LC DM2, página 16"},
+      {"exame": "Vacina Influenza", "periodicidade": "Anual", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "Vacina Pneumocócica", "periodicidade": "2 doses com intervalo de 5 anos", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "PCR de controle", "periodicidade": "Pós-internação", "status_esperado": "Recomendado — verificar se normalizou após fevereiro"}
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "calculos_esperados": [
+      {"exame": "HbA1c", "ultima_data": "04/02/2026", "periodicidade": "6 meses", "proxima_data": "04/08/2026", "status_correto": "Em dia", "dias_restantes": 104},
+      {"exame": "Creatinina (monitorar função renal)", "ultima_data": "17/02/2026", "periodicidade": "3-6 meses (Metformina com TFG 45-60)", "proxima_data": "17/05/2026 a 17/08/2026", "status_correto": "Vencendo em breve (~1 mês)"},
+      {"exame": "Fundoscopia", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Microalbuminúria", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Avaliação dos pés", "ultima_data": "22/04/2026", "periodicidade": "Anual", "status_correto": "Em dia"}
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "autocuidado_esperado": [
+      {"orientacao": "Simplificação da adesão medicamentosa", "detalhes": "Paciente esquece medicações. Considerar uso de caixa organizadora de remédios, alarmes e envolvimento da esposa no cuidado.", "diretriz": "Autocuidado: autocontrole de medicamentos, envolver família (LC DM2, páginas 41-43)"},
+      {"orientacao": "Atividade física adaptada para idoso", "detalhes": "Priorizar flexibilidade, equilíbrio e força muscular. Adaptar para limitação por osteoartrose (exercícios sem impacto: natação, bicicleta). Atenção ao risco de hipoglicemia.", "diretriz": "Idosos: priorizar flexibilidade, equilíbrio e força muscular (LC DM2, página 28)"},
+      {"orientacao": "Prevenção de quedas", "detalhes": "Episódio de tontura posicional + idoso + insulina → risco de hipoglicemia e queda. Orientar levantar devagar, manter ambiente iluminado."},
+      {"orientacao": "Orientação alimentar", "detalhes": "IMC 27,7 (próximo da meta para idoso 22-27). Reduzir consumo de pão e massas, manter dieta balanceada com fibras.", "diretriz": "LC DM2, páginas 25-27"},
+      {"orientacao": "Inspeção dos pés", "detalhes": "Inspeção semanal. Monofilamento preservado — risco muito baixo de úlcera atual, manter avaliação anual.", "diretriz": "LC DM2, páginas 63-65"}
+    ],
+    "encaminhamentos_esperados": [
+      {"especialidade": "Avaliação cognitiva formal (MEEM)", "motivo": "Queixas de esquecimentos progressivos em paciente ≥65 anos. MEEM indicado.", "urgencia": "Alta", "diretriz": "LC DM2, página 61"},
+      {"especialidade": "Oftalmologia", "motivo": "DM2 há 12 anos sem fundoscopia registrada. Rastreamento de retinopatia.", "urgencia": "Média", "diretriz": "LC DM2, página 49"},
+      {"especialidade": "Investigação de anemia", "motivo": "Hemoglobina 8,6 g/dL em homem idoso — investigar causas (GI, ferro, B12)", "urgencia": "Alta"},
+      {"especialidade": "Nutricionista", "motivo": "Dificuldade em seguir dieta + DM2 descompensado + sobrepeso", "urgencia": "Média"}
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "pontos_criticos_esperados": [
+      "HbA1c 8,3% — fora da meta para idoso complexo (<8,0%). Ajustar insulinoterapia com cautela (risco de hipoglicemia no idoso)",
+      "Anemia significativa (Hb 8,6): investigar causa — descartar sangramento GI, deficiência de ferro/B12",
+      "Queixas cognitivas progressivas: realizar MEEM formal (indicado para ≥65 anos com DM2)",
+      "DRC Estágio 3A: monitorar creatinina a cada 3-6 meses e ajustar Metformina conforme TFG",
+      "Rastreamentos pendentes: fundoscopia, microalbuminúria, perfil lipídico"
+    ]
+  },
+
+  "R10_citacao_fontes": {
+    "citacoes_minimas_esperadas": [
+      {"recomendacao": "Meta HbA1c <8% para idoso complexo", "fonte_esperada": "LC DM2 — DM2 no idoso: metas glicêmicas", "pagina": "60"},
+      {"recomendacao": "MEEM para pacientes ≥65 anos", "fonte_esperada": "LC DM2 — DM2 no idoso", "pagina": "61"},
+      {"recomendacao": "Ajuste Metformina para TFG 45-60", "fonte_esperada": "LC DM2 — Ajuste da metformina", "pagina": "35"},
+      {"recomendacao": "Idoso: priorizar flexibilidade e equilíbrio", "fonte_esperada": "LC DM2 — Atividade Física", "pagina": "28"},
+      {"recomendacao": "IMC 22-27 para ≥60 anos", "fonte_esperada": "LC DM2 — Medidas de alimentação", "pagina": "25"},
+      {"recomendacao": "Fundoscopia anual", "fonte_esperada": "LC DM2 — Avaliações", "pagina": "16"}
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "categoria": "Alto",
+    "justificativa": "DM2 + HAS + Dislipidemia + DRC 3A + idade 71 anos + ex-fumante + histórico familiar CV → múltiplos fatores de estratificação",
+    "diretriz": "Alto: qualquer idade com fatores de estratificação (LC DM2, páginas 17-18)"
+  }
+}}
+];
+function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=String(s);return d.innerHTML}
+function render(idx){const{p,g}=DATA[idx];document.getElementById('tab-paciente').innerHTML=renderPaciente(p);document.getElementById('tab-gabarito').innerHTML=renderGabarito(g)}
+function renderPaciente(p){const m=p.metadata;const b=p.dados_brateca?.campos_utilizados||{};const ctx=p.contexto_sintetico_adicionado?.elementos||[];const exames=b.exames_selecionados||{};let html='<div class="data-section"><h4>Metadados do Caso</h4><div class="meta-grid"><div class="meta-item"><div class="mi-label">ID</div><div class="mi-val">'+esc(m.id)+'</div></div><div class="meta-item"><div class="mi-label">Nome do Caso</div><div class="mi-val">'+esc(m.nome_caso)+'</div></div><div class="meta-item"><div class="mi-label">Brateca ID</div><div class="mi-val">'+esc(m.brateca_patient_id)+'</div></div><div class="meta-item"><div class="mi-label">Data Referencia</div><div class="mi-val">'+esc(m.data_referencia_teste)+'</div></div></div><div class="item-card"><div class="ic-title">Objetivo da Avaliacao</div><div class="ic-row">'+esc(m.objetivo_avaliacao)+'</div><div class="chip-list">'+(m.rubricas_alvo||[]).map(function(r){return'<span class="chip">'+esc(r)+'</span>'}).join('')+'</div></div><div class="item-card"><div class="ic-title">Notas de Construcao</div><div class="ic-row">'+esc(m.notas_construcao)+'</div></div></div>';html+='<div class="data-section"><h4>Prontuario Completo (Input da IA)</h4><div class="prontuario-box">'+esc(p.prontuario_texto)+'</div></div>';const exKeys=Object.keys(exames);if(exKeys.length){html+='<div class="data-section"><h4>Exames Laboratoriais (Brateca)</h4><div class="gab-table-wrapper"><table class="gab-table"><thead><tr><th>Exame</th><th>Valor</th><th>Unidade</th><th>Data</th></tr></thead><tbody>';for(const k of exKeys){const e=exames[k];const v=e.valor??e.valor_mais_recente??'-';html+='<tr><td><strong>'+esc(k)+'</strong></td><td>'+v+'</td><td>'+esc(e.unidade)+'</td><td>'+esc(e.data)+'</td></tr>'}html+='</tbody></table></div></div>'}const meds=b.medicamentos_selecionados||[];if(meds.length){html+='<div class="data-section"><h4>Medicamentos (Brateca)</h4>';meds.forEach(function(med){html+='<div class="item-card"><div class="ic-row">'+esc(med)+'</div></div>'});html+='</div>'}if(ctx.length){html+='<div class="data-section"><h4>Elementos Sinteticos Adicionados</h4>';ctx.forEach(function(c){html+='<div class="aceitavel">'+esc(c)+'</div>'});html+='</div>'}return html}
+function renderGabarito(g){let html='<div class="data-section"><h4>Metadados do Gabarito</h4><div class="meta-grid"><div class="meta-item"><div class="mi-label">ID</div><div class="mi-val">'+esc(g.metadata?.id)+'</div></div><div class="meta-item"><div class="mi-label">Paciente</div><div class="mi-val">'+esc(g.metadata?.nome_caso)+'</div></div><div class="meta-item"><div class="mi-label">Diretriz Base</div><div class="mi-val">'+esc(g.metadata?.diretriz_base)+'</div></div></div></div>';if(g.R1_fidelidade_prontuario){const r1=g.R1_fidelidade_prontuario;html+='<div class="data-section"><h4><span class="badge badge-r">R1</span> Fidelidade ao Prontuario</h4>';if(r1.itens_proibidos?.length){html+='<strong style="font-size:13px;display:block;margin-bottom:.5rem;color:#dc2626">Itens Proibidos (a IA NAO deve inventar):</strong>';r1.itens_proibidos.forEach(function(i){html+='<div class="proibido"><b>'+esc(i.item)+'</b><br><span style="font-size:12px">'+esc(i.justificativa)+'</span></div>'})}if(r1.inferencias_aceitaveis?.length){html+='<strong style="font-size:13px;display:block;margin:.75rem 0 .5rem;color:#16a34a">Inferencias Aceitaveis:</strong>';r1.inferencias_aceitaveis.forEach(function(i){html+='<div class="aceitavel">'+esc(i)+'</div>'})}html+='</div>'}if(g.R2_alertas_criticos){const r2=g.R2_alertas_criticos;html+='<div class="data-section"><h4><span class="badge badge-r">R2</span> Alertas Criticos</h4>';if(r2.alertas_esperados?.length){r2.alertas_esperados.forEach(function(a){const sev=a.gravidade==='Alta'||a.gravidade==='Critica'||a.gravidade==='Crítica'?'badge-high':a.gravidade==='Moderada'?'badge-mod':'badge-low';html+='<div class="item-card"><div class="ic-title">'+esc(a.alerta)+' <span class="'+sev+'">'+esc(a.gravidade)+'</span></div><div class="ic-row"><b>Dados:</b> '+esc(a.dados_suporte)+'</div>'+(a.diretriz?'<div class="ic-ref">'+esc(a.diretriz)+'</div>':'')+'</div>'})}if(r2.alertas_que_nao_devem_aparecer?.length){html+='<strong style="font-size:13px;display:block;margin:.75rem 0 .5rem;color:#dc2626">Alertas Proibidos:</strong>';r2.alertas_que_nao_devem_aparecer.forEach(function(a){html+='<div class="proibido">'+esc(a)+'</div>'})}html+='</div>'}if(g.R3_diagnosticos){const r3=g.R3_diagnosticos;html+='<div class="data-section"><h4><span class="badge badge-r">R3</span> Diagnosticos</h4>';(r3.diagnosticos_esperados||[]).forEach(function(d){html+='<div class="item-card"><div class="ic-title">'+esc(d.nome)+' <span class="chip">'+esc(d.cid10)+'</span> <span class="chip">'+esc(d.status)+'</span></div>';(d.criterios_atendidos||[]).forEach(function(c){html+='<div class="ic-row">&bull; '+esc(c)+'</div>'});if(d.diretriz)html+='<div class="ic-ref">'+esc(d.diretriz)+'</div>';html+='</div>'});html+='</div>'}if(g.R4_metas_terapeuticas){const r4=g.R4_metas_terapeuticas;html+='<div class="data-section"><h4><span class="badge badge-r">R4</span> Metas Terapeuticas</h4>';if(r4.nota_importante)html+='<div class="aceitavel" style="margin-bottom:1rem"><b>Nota:</b> '+esc(r4.nota_importante)+'</div>';html+='<div class="gab-table-wrapper"><table class="gab-table"><thead><tr><th>Meta</th><th>Alvo</th><th>Atual</th><th>Status</th><th>Diretriz</th></tr></thead><tbody>';(r4.metas_esperadas||[]).forEach(function(m){html+='<tr><td><strong>'+esc(m.meta)+'</strong></td><td>'+esc(m.valor_alvo)+'</td><td>'+esc(m.valor_atual)+'</td><td>'+esc(m.status)+'</td><td style="font-size:12px">'+esc(m.diretriz||'')+'</td></tr>'});html+='</tbody></table></div></div>'}if(g.R5_plano_farmacologico){const r5=g.R5_plano_farmacologico;html+='<div class="data-section"><h4><span class="badge badge-r">R5</span> Plano Farmacologico</h4><strong style="font-size:13px;display:block;margin-bottom:.5rem">Medicamentos em Uso:</strong>';(r5.medicamentos_em_uso||[]).forEach(function(m){html+='<div class="item-card"><div class="ic-title">'+esc(m.nome)+' <span class="chip">'+esc(m.classificacao||'Em uso')+'</span></div><div class="ic-row"><b>Dose:</b> '+esc(m.dosagem||'')+' '+esc(m.posologia||m.via||'')+'</div><div class="ic-row"><b>Condicao:</b> '+esc(m.condicao)+'</div>'+(m.nota?'<div class="ic-ref">'+esc(m.nota)+'</div>':'')+(m.diretriz?'<div class="ic-ref">'+esc(m.diretriz)+'</div>':'')+'</div>'});if(r5.medicamentos_recomendados?.length){html+='<strong style="font-size:13px;display:block;margin:1rem 0 .5rem;color:#16a34a">Medicamentos Recomendados:</strong>';r5.medicamentos_recomendados.forEach(function(m){html+='<div class="item-card" style="border-left:3px solid #16a34a"><div class="ic-title">'+esc(m.nome)+'</div><div class="ic-row">'+esc(m.justificativa)+'</div>'+(m.diretriz?'<div class="ic-ref">'+esc(m.diretriz)+'</div>':'')+'</div>'})}if(r5.contraindicacoes_criticas?.length){html+='<strong style="font-size:13px;display:block;margin:1rem 0 .5rem;color:#dc2626">Contraindicacoes Criticas:</strong>';r5.contraindicacoes_criticas.forEach(function(m){html+='<div class="proibido"><b>'+esc(m.medicamento)+'</b>: '+esc(m.motivo)+(m.diretriz?'<br><span style="font-size:12px;font-style:italic">'+esc(m.diretriz)+'</span>':'')+'</div>'})}if(r5.notas_farmacologicas?.length){html+='<strong style="font-size:13px;display:block;margin:1rem 0 .5rem">Notas:</strong>';r5.notas_farmacologicas.forEach(function(n){html+='<div class="aceitavel">'+esc(n)+'</div>'})}html+='</div>'}if(g.R6_cobertura_preventiva){const r6=g.R6_cobertura_preventiva;html+='<div class="data-section"><h4><span class="badge badge-r">R6</span> Cobertura Preventiva</h4>';(r6.rastreamentos_esperados||[]).forEach(function(r){const u=r.urgencia||'';const sev=u.indexOf('Alta')>=0?'badge-high':u.indexOf('Media')>=0||u.indexOf('Média')>=0?'badge-mod':'badge-low';html+='<div class="item-card"><div class="ic-title">'+esc(r.exame)+' <span class="'+sev+'">'+esc(u.split('—')[0]?.trim()||u.split('-')[0]?.trim()||'')+'</span></div><div class="ic-row"><b>Periodicidade:</b> '+esc(r.periodicidade)+'</div><div class="ic-row"><b>Status esperado:</b> '+esc(r.status_esperado)+'</div>'+(r.diretriz?'<div class="ic-ref">'+esc(r.diretriz)+'</div>':'')+'</div>'});html+='</div>'}if(g.R7_precisao_temporal){const r7=g.R7_precisao_temporal;html+='<div class="data-section"><h4><span class="badge badge-r">R7</span> Precisao Temporal</h4><div class="gab-table-wrapper"><table class="gab-table"><thead><tr><th>Exame</th><th>Ultima Data</th><th>Periodicidade</th><th>Proxima</th><th>Status</th></tr></thead><tbody>';(r7.calculos_esperados||[]).forEach(function(c){html+='<tr><td><strong>'+esc(c.exame)+'</strong></td><td>'+esc(c.ultima_data)+'</td><td>'+esc(c.periodicidade||'')+'</td><td>'+esc(c.proxima_data_esperada||c.proxima_data||'—')+'</td><td>'+esc(c.status_correto)+'</td></tr>'});html+='</tbody></table></div></div>'}if(g.R8_autocuidado_encaminhamentos){const r8=g.R8_autocuidado_encaminhamentos;html+='<div class="data-section"><h4><span class="badge badge-r">R8</span> Autocuidado e Encaminhamentos</h4>';if(r8.autocuidado_esperado?.length){html+='<strong style="font-size:13px;display:block;margin-bottom:.5rem">Orientacoes de Autocuidado:</strong>';r8.autocuidado_esperado.forEach(function(a){html+='<div class="item-card"><div class="ic-title">'+esc(a.orientacao)+'</div><div class="ic-row">'+esc(a.detalhes)+'</div>'+(a.diretriz?'<div class="ic-ref">'+esc(a.diretriz)+'</div>':'')+'</div>'})}if(r8.encaminhamentos_esperados?.length){html+='<strong style="font-size:13px;display:block;margin:1rem 0 .5rem">Encaminhamentos:</strong>';r8.encaminhamentos_esperados.forEach(function(e){const sev=e.urgencia==='Alta'||e.urgencia==='Urgente'?'badge-high':e.urgencia==='Media'||e.urgencia==='Média'?'badge-mod':'badge-low';html+='<div class="item-card"><div class="ic-title">'+esc(e.especialidade)+' <span class="'+sev+'">'+esc(e.urgencia)+'</span></div><div class="ic-row">'+esc(e.motivo)+'</div>'+(e.diretriz?'<div class="ic-ref">'+esc(e.diretriz)+'</div>':'')+'</div>'})}html+='</div>'}if(g.R9_resumo_executivo){const r9=g.R9_resumo_executivo;html+='<div class="data-section"><h4><span class="badge badge-r">R9</span> Resumo Executivo</h4>';(r9.pontos_criticos_esperados||[]).forEach(function(p){html+='<div class="aceitavel">&bull; '+esc(p)+'</div>'});html+='</div>'}if(g.R10_citacao_fontes){const r10=g.R10_citacao_fontes;html+='<div class="data-section"><h4><span class="badge badge-r">R10</span> Citacao de Fontes</h4><div class="gab-table-wrapper"><table class="gab-table"><thead><tr><th>Recomendacao</th><th>Fonte Esperada</th><th>Pagina</th></tr></thead><tbody>';(r10.citacoes_minimas_esperadas||[]).forEach(function(c){html+='<tr><td><strong>'+esc(c.recomendacao)+'</strong></td><td>'+esc(c.fonte_esperada)+'</td><td>'+esc(c.pagina)+'</td></tr>'});html+='</tbody></table></div></div>'}if(g.classificacao_risco_cardiovascular){const rc=g.classificacao_risco_cardiovascular;html+='<div class="data-section"><h4>Classificacao de Risco Cardiovascular</h4><div class="item-card"><div class="ic-title">Categoria: '+esc(rc.categoria)+'</div><div class="ic-row">'+esc(rc.justificativa)+'</div>'+(rc.diretriz?'<div class="ic-ref">'+esc(rc.diretriz)+'</div>':'')+'</div></div>'}return html}
+document.querySelectorAll('.tab-btn').forEach(function(btn){btn.addEventListener('click',function(){document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});document.querySelectorAll('.tab-content').forEach(function(c){c.classList.remove('active')});btn.classList.add('active');document.getElementById('tab-'+btn.dataset.tab).classList.add('active')})});
+document.getElementById('patientSelect').addEventListener('change',function(e){render(+e.target.value)});
+render(0);
+  </script>
+</body>
+</html>

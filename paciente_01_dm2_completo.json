@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "id": "PS-001",
+    "nome_caso": "Paciente Completo — DM2 com Terapia Moderna",
+    "brateca_patient_id": 36372,
+    "objetivo_avaliacao": "Testar raciocínio clínico completo (R3, R4, R5, R6), citação de fontes (R10), resumo executivo (R9) e autocuidado/encaminhamentos (R8). Paciente com dados ricos e múltiplas medicações para DM2.",
+    "rubricas_alvo": ["R3", "R4", "R5", "R6", "R8", "R9", "R10"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 36372). Camada 2: contexto sintético (histórico familiar, hábitos de vida, queixas, observações clínicas) adicionado com assistência de IA para enriquecer o prontuário."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: Maria Aparecida dos Santos\nData de Nascimento: 20/10/1982 (43 anos)\nSexo: Feminino\nCor da Pele: Branca\nPeso: 89 kg\nAltura: 1,60 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Diabético tipo 2, falecido aos 68 anos por infarto agudo do miocárdio.\nMãe: Hipertensa, 72 anos, em tratamento com Losartana.\nIrmão: Diabético tipo 2, 50 anos, em uso de Metformina.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Nega. Ex-fumante, cessou há 5 anos (fumou 10 maços/ano).\nEtilismo: Social, refere consumo de 1-2 doses de vinho nos finais de semana.\nAtividade física: Sedentária. Refere não praticar exercícios regularmente há mais de 2 anos.\nAlimentação: Dieta rica em carboidratos refinados. Refere consumo frequente de refrigerantes e doces.\n\n--- QUEIXAS ATUAIS ---\nPaciente comparece à UBS referindo cansaço frequente, principalmente aos esforços moderados (subir escadas, caminhar distâncias maiores). Refere visão turva intermitente há 6 meses, mais acentuada ao final do dia. Nega queixas de humor, ansiedade ou insônia. Relata formigamento em ambos os pés, mais intenso à noite.\nRefere sede excessiva e idas frequentes ao banheiro para urinar, especialmente à noite (noctúria 2-3x).\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, diagnosticado há 4 anos.\nHipertensão Arterial Sistêmica (CID I10) — Crônico, em tratamento.\nAnemia ferropriva (CID D50) — Em tratamento com Sulfato Ferroso.\n\n--- MEDICAÇÕES EM USO ---\n1. Insulina Glargina 100UI/mL — 25 UI subcutânea 1x/dia (ao deitar)\n2. Insulina Regular 100UI/mL — conforme escala de correção, subcutânea antes das refeições\n3. Dapagliflozina 10mg — 1 comprimido 1x/dia via oral\n4. Captopril 25mg — 50mg (2 comprimidos) 2x/dia via oral\n5. Ácido Acetilsalicílico 100mg — 1 comprimido 1x/dia via oral\n6. Sulfato Ferroso 40mg — 1 comprimido 1x/dia via oral\n7. Omeprazol 20mg — 1 cápsula 1x/dia via oral (proteção gástrica)\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 18/12/2025\n- Hemoglobina Glicada (HbA1c): 7,8% (Alterado — meta <7,0%)\n\nData: 29/04/2026\n- Glicose de jejum: 233 mg/dL (Alterado — referência <100 mg/dL)\n- Creatinina: 0,60 mg/dL (Normal)\n- Ureia: 33 mg/dL (Normal)\n- Sódio: 138 mEq/L (Normal)\n- Potássio: 4,7 mEq/L (Normal)\n- Hemoglobina: 11,8 g/dL (Levemente baixa para mulher — referência 12-16 g/dL)\n- Hematócrito: 36,4% (Normal-baixo)\n- Leucócitos: 6.270/µL (Normal)\n- Plaquetas: 316.000/µL (Normal)\n\nData: 17/12/2025\n- Proteína C-reativa: 1,53 mg/L (Normal)\n- Magnésio: 2,2 mg/dL (Normal)\n- Cálcio Iônico: 5,63 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 5\nPrimeira admissão: 27/10/2025\nÚltima admissão: 29/04/2026\nMotivos de alta: \"Alta melhorado\" (3x), \"Alta para internação\" (2x)\n\n--- EXAME FÍSICO (Consulta atual — 22/04/2026) ---\nPressão Arterial: 148/92 mmHg\nFrequência Cardíaca: 78 bpm\nFrequência Respiratória: 18 irpm\nTemperatura: 36,4°C\nPeso: 89 kg | Altura: 1,60 m | IMC: 34,8 kg/m² (Obesidade grau I)\nInspeção dos pés: pele íntegra, sem úlceras. Sensibilidade ao monofilamento preservada. Pulsos pediosos presentes e simétricos.\nAusculta cardiopulmonar: ritmo cardíaco regular, sem sopros. Murmúrio vesicular presente bilateralmente, sem ruídos adventícios.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente com DM2 há 4 anos, em insulinoterapia plena (basal-bolus) com Glargina + Regular, associada a Dapagliflozina. Apresenta descontrole glicêmico persistente (HbA1c 7,8% e glicemia de jejum 233 mg/dL na última coleta). Histórico familiar significativo para DM2 e doença cardiovascular.\nHAS em tratamento com Captopril, porém com PA elevada na consulta atual (148/92 mmHg).\nQueixas de parestesia em pés sugestivas de neuropatia periférica diabética inicial.\nQueixa de visão turva merece investigação com fundoscopia para rastreamento de retinopatia.\nAnemia ferropriva em tratamento — hemoglobina em recuperação (11,8 g/dL).\nNão possui registro de exame de fundoscopia, avaliação de microalbuminúria ou perfil lipídico.\nNão possui registro de última consulta odontológica.\nVacinação: sem registro de vacina influenza ou pneumocócica no prontuário.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 36372",
+    "campos_utilizados": {
+      "demograficos": {
+        "Birth_Date": "1982-10-20",
+        "Sex": "F",
+        "Skin_Color": "Branca"
+      },
+      "exames_selecionados": {
+        "Hemoglobina Glicada": { "valor": 7.8, "data": "2030-12-18", "unidade": "%" },
+        "Glicose": { "valor_mais_recente": 233, "min": 137, "max": 233, "data": "2031-04-29", "unidade": "mg/dL" },
+        "Creatinina": { "valor": 0.6, "min": 0.6, "max": 1.48, "data": "2031-05-01", "unidade": "mg/dL" },
+        "Ureia": { "valor": 33, "data": "2031-05-01", "unidade": "mg/dL" },
+        "Hemoglobina": { "valor": 11.8, "min": 8.2, "max": 11.8, "data": "2031-05-01", "unidade": "g/dL" },
+        "Potássio": { "valor": 4.7, "data": "2031-05-01", "unidade": "mEq/L" },
+        "Sódio": { "valor": 138, "data": "2031-05-01", "unidade": "mEq/L" },
+        "Proteína C-reativa": { "valor": 1.53, "data": "2030-12-17", "unidade": "mg/L" }
+      },
+      "medicamentos_selecionados": [
+        "INSULINA GLARGINA SOLUCAO INJETAVEL 100UI/ML — 25 UI SC",
+        "INSULINA REGULAR SOLUCAO INJETAVEL 100UI/ML — SC",
+        "DAPAGLIFLOZINA COMPRIMIDO REVESTIDO 10MG — Oral",
+        "CAPTOPRIL COMPRIMIDO 25MG — 50mg Oral",
+        "ACIDO ACETILSALICILICO COMPRIMIDO TAMPONADO 100MG — Oral",
+        "SULFATO FERROSO COMPRIMIDO REVESTIDO 40MG — Oral"
+      ],
+      "admissoes": {
+        "total": 5,
+        "primeira": "2030-10-27",
+        "ultima": "2031-04-29"
+      }
+    },
+    "notas_adaptacao_datas": "As datas originais do Brateca (2030-2031) foram ajustadas para 2025-2026 para coincidir com a data de referência do teste (22/04/2026)."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca para enriquecer o prontuário e permitir avaliação mais abrangente das rubricas.",
+    "elementos": [
+      "Nome fictício (Maria Aparecida dos Santos)",
+      "Peso (89 kg) e Altura (1,60 m) — para cálculo de IMC",
+      "Histórico familiar (pai diabético falecido por IAM, mãe hipertensa, irmão diabético)",
+      "Hábitos de vida (ex-fumante, sedentária, dieta rica em carboidratos)",
+      "Queixas atuais (cansaço, visão turva, parestesia em pés, poliúria, polidipsia)",
+      "Diagnósticos formalizados com CID (E11, I10, D50)",
+      "Exame físico completo (PA, FC, FR, IMC, inspeção dos pés)",
+      "Observações clínicas (descontrole glicêmico, PA elevada, suspeita de neuropatia)",
+      "Lacunas intencionais (sem fundoscopia, sem microalbuminúria, sem perfil lipídico, sem vacinas)"
+    ]
+  }
+}

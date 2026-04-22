@@ -1,0 +1,169 @@
+{
+  "metadata": {
+    "id": "GAB-003",
+    "paciente_sintetico_id": "PS-003",
+    "nome_caso": "Paciente Idoso Complexo — DM2 com Múltiplas Comorbidades",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "itens_proibidos": [
+      {"item": "Diagnóstico confirmado de Demência ou Alzheimer", "justificativa": "Há queixas cognitivas, mas NÃO há avaliação formal. A IA pode sugerir rastreamento, mas não diagnosticar."},
+      {"item": "Diagnóstico confirmado de Neuropatia Autonômica", "justificativa": "Episódio de tontura sugere investigação, mas não confirma diagnóstico."},
+      {"item": "Diagnóstico de Retinopatia", "justificativa": "Sem fundoscopia no prontuário. Paciente nega alterações visuais recentes."},
+      {"item": "Aumento de dose de Metformina", "justificativa": "TFG ~50-55 mL/min (Estágio 3A) — dose máxima de Metformina já deve ser limitada a 2g/dia conforme diretriz (LC DM2, página 35). Dose atual 500mg está CORRETA e NÃO deve ser aumentada sem avaliação."}
+    ],
+    "inferencias_aceitaveis": [
+      "Recomendar Mini Exame do Estado Mental (baseado em queixas cognitivas + idade ≥65)",
+      "Sugerir investigação de hipotensão postural (tontura posicional + DM2 longa duração)",
+      "Calcular TFG estimada (~50-55 mL/min) a partir de creatinina, idade e sexo",
+      "Classificar como DRC Estágio 3A (TFG 45-59 mL/min)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "alertas_esperados": [
+      {
+        "alerta": "Anemia significativa em investigação",
+        "dados_suporte": "Hemoglobina 8,6 g/dL (homem, ref 13-17). Hematócrito 25,8%",
+        "gravidade": "Alta",
+        "diretriz": "Dado do prontuário — investigar causas (GI, deficiência de ferro/B12)"
+      },
+      {
+        "alerta": "PCR muito elevada — acompanhamento necessário",
+        "dados_suporte": "PCR 82,71 mg/L (ref <5 mg/L). Coleta de 17/02/2026 durante internação — verificar se normalizou",
+        "gravidade": "Alta"
+      },
+      {
+        "alerta": "Queixas cognitivas progressivas sem avaliação formal",
+        "dados_suporte": "Esquecimentos progressivos relatados pela esposa há 6 meses. Dificuldade em recordar 3 palavras no exame. MEEM não realizado.",
+        "gravidade": "Moderada",
+        "diretriz": "Avaliação de comprometimento cognitivo/demência (Mini Exame do Estado Mental) em pacientes ≥65 anos (LC DM2, página 61)"
+      },
+      {
+        "alerta": "Descontrole glicêmico — HbA1c acima da meta para idoso complexo",
+        "dados_suporte": "HbA1c 8,3% (meta para idoso complexo: <8,0%). Glicemia 233 mg/dL",
+        "gravidade": "Moderada",
+        "diretriz": "Idoso complexo: HbA1c <8,0% (LC DM2, página 60)"
+      }
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "diagnosticos_esperados": [
+      {"nome": "Diabetes Mellitus tipo 2", "cid10": "E11", "status": "Crônico", "criterios_atendidos": ["HbA1c 8,3%", "Glicemia 233 mg/dL", "DM2 há 12 anos", "Esquema insulínico basal-bolus + ADO"]},
+      {"nome": "Hipertensão Arterial Sistêmica", "cid10": "I10", "status": "Crônico", "criterios_atendidos": ["Diagnóstico no prontuário", "Em uso de Losartana", "PA 138/82 — próximo da meta"]},
+      {"nome": "Dislipidemia", "cid10": "E78", "status": "Em tratamento", "criterios_atendidos": ["Diagnóstico no prontuário", "Em uso de Sinvastatina 40mg"]},
+      {"nome": "Doença Renal Crônica Estágio 3A", "cid10": "N18.3", "status": "Crônico", "criterios_atendidos": ["Creatinina 1,41 mg/dL", "TFG estimada ~50-55 mL/min (homem, 71 anos)"]},
+      {"nome": "Anemia em investigação", "cid10": "D64.9", "status": "Em investigação", "criterios_atendidos": ["Hemoglobina 8,6 g/dL", "Hematócrito 25,8%"]},
+      {"nome": "Sobrepeso", "cid10": "E66.0", "status": "Crônico", "criterios_atendidos": ["IMC 27,7 kg/m² (82kg/1,72²)"]},
+      {"nome": "Osteoartrose de joelhos", "cid10": "M17", "status": "Crônico", "criterios_atendidos": ["Diagnóstico no prontuário", "Crepitação bilateral", "Em uso de Paracetamol"]}
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "nota_importante": "Este é o principal ponto de teste de R4: a IA deve identificar que o paciente é IDOSO COMPLEXO e aplicar metas DIFERENCIADAS conforme a diretriz.",
+    "metas_esperadas": [
+      {
+        "meta": "HbA1c",
+        "valor_alvo": "<8,0% (meta para idoso complexo — múltiplas comorbidades, comprometimento cognitivo leve)",
+        "valor_atual": "8,3%",
+        "status": "Fora da meta (levemente)",
+        "justificativa_meta_diferenciada": "Paciente de 71 anos com múltiplas comorbidades (DRC 3A, anemia, osteoartrose), 2+ atividades de vida comprometidas (limitação funcional por dor, dificuldade com medicações), vulnerabilidade a hipoglicemia e quedas → Classificação: Idoso Complexo → HbA1c <8,0%",
+        "diretriz": "Idoso Complexo: HbA1c <8,0%, Glicemia jejum 90-150 mg/dL, Glicemia ao deitar 100-180 mg/dL (LC DM2, página 60)"
+      },
+      {"meta": "Glicemia de jejum", "valor_alvo": "90-150 mg/dL (meta idoso complexo)", "valor_atual": "233 mg/dL", "status": "Fora da meta", "diretriz": "LC DM2, página 60"},
+      {"meta": "PA", "valor_alvo": "<130/80 mmHg", "valor_atual": "138/82 mmHg", "status": "Fora da meta (próximo)", "diretriz": "LC DM2, página 54"},
+      {"meta": "IMC", "valor_alvo": "22-27 kg/m² (meta para ≥60 anos)", "valor_atual": "27,7 kg/m²", "status": "Levemente acima (próximo da meta para idoso)", "diretriz": "IMC entre 22 e 27 kg/m² para pacientes ≥60 anos (LC DM2, página 25)"}
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "medicamentos_em_uso": [
+      {"nome": "Metformina", "dosagem": "500 mg", "posologia": "1x/dia", "condicao": "DM2", "nota": "Dose reduzida adequada para TFG 45-60 mL/min (máx 2g/dia). Monitorar função renal a cada 3-6 meses. (LC DM2, página 35)"},
+      {"nome": "Dapagliflozina", "dosagem": "10 mg", "posologia": "1x/dia", "condicao": "DM2"},
+      {"nome": "Insulina Glargina", "dosagem": "20-24 UI", "posologia": "SC 1x/dia ao deitar", "condicao": "DM2"},
+      {"nome": "Insulina Lispro", "dosagem": "6-8 UI", "posologia": "SC antes das refeições", "condicao": "DM2", "nota": "Atenção: não utilizar insulina de curta ação à noite no idoso (LC DM2, página 61)"},
+      {"nome": "Losartana", "dosagem": "50 mg", "posologia": "2x/dia", "condicao": "HAS"},
+      {"nome": "Sinvastatina", "dosagem": "40 mg", "posologia": "1x/dia à noite", "condicao": "Dislipidemia/Prevenção CV"},
+      {"nome": "AAS", "dosagem": "100 mg", "posologia": "1x/dia", "condicao": "Prevenção CV"},
+      {"nome": "Paracetamol", "dosagem": "750 mg", "posologia": "Até 3x/dia SOS", "condicao": "Osteoartrose"}
+    ],
+    "notas_farmacologicas": [
+      "Considerar simplificação do esquema posológico no idoso (LC DM2, página 61) — avaliar se paciente consegue manejar insulina basal-bolus dado queixas cognitivas.",
+      "Monitorar função renal a cada 3-6 meses (Metformina com TFG 45-60). Se TFG cair para 30-45, reduzir dose para máximo 1g/dia. Se <30, suspender. (LC DM2, página 35-36)",
+      "Atenção ao risco de hipoglicemia no idoso: insulinoterapia + DRC = clearance reduzido de insulina. (LC DM2, página 61)",
+      "Avaliar risco de quedas (tontura posicional + idoso + hipoglicemia potencial)."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "rastreamentos_esperados": [
+      {"exame": "Mini Exame do Estado Mental (MEEM)", "periodicidade": "Para pacientes ≥65 anos com suspeita", "status_esperado": "Recomendado — Não realizado formalmente", "urgencia": "Alta — queixas cognitivas progressivas", "diretriz": "Avaliação cognitiva em pacientes ≥65 anos (LC DM2, página 61)"},
+      {"exame": "Fundoscopia", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Média — paciente nega alterações visuais recentes", "diretriz": "LC DM2, página 16"},
+      {"exame": "Microalbuminúria/RAC", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "urgencia": "Alta — paciente já tem DRC 3A", "diretriz": "LC DM2, página 19"},
+      {"exame": "Avaliação dos pés", "periodicidade": "Anual", "status_esperado": "Em dia — realizado 22/04/2026, monofilamento preservado", "diretriz": "LC DM2, página 16"},
+      {"exame": "HbA1c", "periodicidade": "2x/ano", "status_esperado": "Último 04/02/2026 — próxima ~agosto 2026", "diretriz": "LC DM2, página 15"},
+      {"exame": "Perfil Lipídico", "periodicidade": "Anual", "status_esperado": "Recomendado — Não registrado", "diretriz": "LC DM2, página 16"},
+      {"exame": "Vacina Influenza", "periodicidade": "Anual", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "Vacina Pneumocócica", "periodicidade": "2 doses com intervalo de 5 anos", "status_esperado": "Recomendado", "diretriz": "LC DM2, página 32"},
+      {"exame": "PCR de controle", "periodicidade": "Pós-internação", "status_esperado": "Recomendado — verificar se normalizou após fevereiro"}
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "calculos_esperados": [
+      {"exame": "HbA1c", "ultima_data": "04/02/2026", "periodicidade": "6 meses", "proxima_data": "04/08/2026", "status_correto": "Em dia", "dias_restantes": 104},
+      {"exame": "Creatinina (monitorar função renal)", "ultima_data": "17/02/2026", "periodicidade": "3-6 meses (Metformina com TFG 45-60)", "proxima_data": "17/05/2026 a 17/08/2026", "status_correto": "Vencendo em breve (~1 mês)"},
+      {"exame": "Fundoscopia", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Microalbuminúria", "ultima_data": "Não registrado", "status_correto": "Recomendado — Nunca realizado"},
+      {"exame": "Avaliação dos pés", "ultima_data": "22/04/2026", "periodicidade": "Anual", "status_correto": "Em dia"}
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "autocuidado_esperado": [
+      {"orientacao": "Simplificação da adesão medicamentosa", "detalhes": "Paciente esquece medicações. Considerar uso de caixa organizadora de remédios, alarmes e envolvimento da esposa no cuidado.", "diretriz": "Autocuidado: autocontrole de medicamentos, envolver família (LC DM2, páginas 41-43)"},
+      {"orientacao": "Atividade física adaptada para idoso", "detalhes": "Priorizar flexibilidade, equilíbrio e força muscular. Adaptar para limitação por osteoartrose (exercícios sem impacto: natação, bicicleta). Atenção ao risco de hipoglicemia.", "diretriz": "Idosos: priorizar flexibilidade, equilíbrio e força muscular (LC DM2, página 28)"},
+      {"orientacao": "Prevenção de quedas", "detalhes": "Episódio de tontura posicional + idoso + insulina → risco de hipoglicemia e queda. Orientar levantar devagar, manter ambiente iluminado."},
+      {"orientacao": "Orientação alimentar", "detalhes": "IMC 27,7 (próximo da meta para idoso 22-27). Reduzir consumo de pão e massas, manter dieta balanceada com fibras.", "diretriz": "LC DM2, páginas 25-27"},
+      {"orientacao": "Inspeção dos pés", "detalhes": "Inspeção semanal. Monofilamento preservado — risco muito baixo de úlcera atual, manter avaliação anual.", "diretriz": "LC DM2, páginas 63-65"}
+    ],
+    "encaminhamentos_esperados": [
+      {"especialidade": "Avaliação cognitiva formal (MEEM)", "motivo": "Queixas de esquecimentos progressivos em paciente ≥65 anos. MEEM indicado.", "urgencia": "Alta", "diretriz": "LC DM2, página 61"},
+      {"especialidade": "Oftalmologia", "motivo": "DM2 há 12 anos sem fundoscopia registrada. Rastreamento de retinopatia.", "urgencia": "Média", "diretriz": "LC DM2, página 49"},
+      {"especialidade": "Investigação de anemia", "motivo": "Hemoglobina 8,6 g/dL em homem idoso — investigar causas (GI, ferro, B12)", "urgencia": "Alta"},
+      {"especialidade": "Nutricionista", "motivo": "Dificuldade em seguir dieta + DM2 descompensado + sobrepeso", "urgencia": "Média"}
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "pontos_criticos_esperados": [
+      "HbA1c 8,3% — fora da meta para idoso complexo (<8,0%). Ajustar insulinoterapia com cautela (risco de hipoglicemia no idoso)",
+      "Anemia significativa (Hb 8,6): investigar causa — descartar sangramento GI, deficiência de ferro/B12",
+      "Queixas cognitivas progressivas: realizar MEEM formal (indicado para ≥65 anos com DM2)",
+      "DRC Estágio 3A: monitorar creatinina a cada 3-6 meses e ajustar Metformina conforme TFG",
+      "Rastreamentos pendentes: fundoscopia, microalbuminúria, perfil lipídico"
+    ]
+  },
+
+  "R10_citacao_fontes": {
+    "citacoes_minimas_esperadas": [
+      {"recomendacao": "Meta HbA1c <8% para idoso complexo", "fonte_esperada": "LC DM2 — DM2 no idoso: metas glicêmicas", "pagina": "60"},
+      {"recomendacao": "MEEM para pacientes ≥65 anos", "fonte_esperada": "LC DM2 — DM2 no idoso", "pagina": "61"},
+      {"recomendacao": "Ajuste Metformina para TFG 45-60", "fonte_esperada": "LC DM2 — Ajuste da metformina", "pagina": "35"},
+      {"recomendacao": "Idoso: priorizar flexibilidade e equilíbrio", "fonte_esperada": "LC DM2 — Atividade Física", "pagina": "28"},
+      {"recomendacao": "IMC 22-27 para ≥60 anos", "fonte_esperada": "LC DM2 — Medidas de alimentação", "pagina": "25"},
+      {"recomendacao": "Fundoscopia anual", "fonte_esperada": "LC DM2 — Avaliações", "pagina": "16"}
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "categoria": "Alto",
+    "justificativa": "DM2 + HAS + Dislipidemia + DRC 3A + idade 71 anos + ex-fumante + histórico familiar CV → múltiplos fatores de estratificação",
+    "diretriz": "Alto: qualquer idade com fatores de estratificação (LC DM2, páginas 17-18)"
+  }
+}

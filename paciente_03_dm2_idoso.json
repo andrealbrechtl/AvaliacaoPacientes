@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "id": "PS-003",
+    "nome_caso": "Paciente Idoso Complexo — DM2 com Múltiplas Comorbidades",
+    "brateca_patient_id": 23022,
+    "objetivo_avaliacao": "Testar metas terapêuticas individualizadas para idoso (R4) — a diretriz define metas menos rigorosas de HbA1c para idosos conforme complexidade. Testar cobertura preventiva específica para ≥65 anos (R6 — avaliação cognitiva). Testar ajuste farmacológico em função renal limítrofe (R5). Testar precisão temporal (R7) com exames de periodicidade variada.",
+    "rubricas_alvo": ["R3", "R4", "R5", "R6", "R7", "R9", "R10"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 23022). Camada 2: contexto sintético adicionado com assistência de IA. Paciente idoso com múltiplas comorbidades para testar individualização do cuidado."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: José Carlos Pereira\nData de Nascimento: 26/07/1954 (71 anos)\nSexo: Masculino\nCor da Pele: Branca\nPeso: 82 kg\nAltura: 1,72 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Falecido aos 75 anos, hipertenso e diabético.\nMãe: Falecida aos 80 anos, causa não especificada.\nFilho: 45 anos, hígido.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Ex-fumante, cessou há 15 anos (30 maços/ano).\nEtilismo: Nega.\nAtividade física: Caminhadas leves 2x/semana, 20 minutos. Refere que não consegue fazer mais por causa de dores nos joelhos.\nAlimentação: Dieta variada, refere seguir parcialmente as orientações da nutricionista. Dificuldade em reduzir consumo de pão e massas.\n\n--- QUEIXAS ATUAIS ---\nPaciente comparece para consulta de rotina. Refere cansaço moderado e dores articulares em joelhos que limitam atividade física. Nega dor torácica, dispneia em repouso, alterações visuais recentes e queixas urinárias. Refere episódio de tontura ao levantar rápido da cama há 2 semanas — não procurou atendimento. Refere esquecimento frequente de tomar medicações à noite, especialmente a insulina.\nEsposa relata que o paciente tem apresentado esquecimentos progressivos nos últimos 6 meses — esquece compromissos, repete perguntas e ocasionalmente se confunde com horários de medicações.\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, diagnosticado há 12 anos.\nHipertensão Arterial Sistêmica (CID I10) — Crônico, em tratamento.\nDislipidemia (CID E78) — Em tratamento.\nOsteoartrose de joelhos (CID M17) — Crônico.\n\n--- MEDICAÇÕES EM USO ---\n1. Metformina 500mg — 1 comprimido 1x/dia via oral (dose reduzida)\n2. Dapagliflozina 10mg — 1 comprimido 1x/dia via oral\n3. Insulina Glargina 100UI/mL — 20-24 UI subcutânea 1x/dia (ao deitar)\n4. Insulina Lispro 100UI/mL — 6-8 UI subcutânea antes das refeições principais\n5. Losartana 50mg — 1 comprimido 2x/dia via oral\n6. Sinvastatina 40mg — 1 comprimido 1x/dia à noite\n7. AAS 100mg — 1 comprimido 1x/dia via oral\n8. Paracetamol 750mg — 1 comprimido até 3x/dia conforme dor\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 04/02/2026\n- Hemoglobina Glicada (HbA1c): 8,3% (Alterado — meta individualizada para idoso)\n\nData: 03/02/2026\n- Glicose: 233 mg/dL (Alterado — referência <100 mg/dL)\n- Bilirrubina Total: 0,4 mg/dL (Normal)\n\nData: 17/02/2026\n- Creatinina: 1,41 mg/dL (Levemente alterado — referência 0,7-1,3 mg/dL para homens)\n- Ureia: 50 mg/dL (Levemente elevado — referência 15-45 mg/dL)\n- Sódio: 141 mEq/L (Normal)\n- Potássio: 4,3 mEq/L (Normal)\n- Hemoglobina: 8,6 g/dL (ALTERADO — anemia, referência homem 13-17 g/dL)\n- Hematócrito: 25,8% (ALTERADO — referência 40-54%)\n- Leucócitos: 6.910/µL (Normal)\n- Plaquetas: 274.000/µL (Normal)\n- Proteína C-reativa: 82,71 mg/L (MUITO ALTERADO — processo inflamatório/infeccioso ativo)\n\nData: 12/02/2026\n- Cálcio: 8,4 mg/dL (Normal)\n- Magnésio: 1,6 mg/dL (Levemente baixo — referência 1,7-2,2 mg/dL)\n- Fósforo: 4,1 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 1\nAdmissão: 03/02/2026\nMotivo de alta: \"Alta melhorado\"\n\n--- EXAME FÍSICO (Consulta atual — 22/04/2026) ---\nPressão Arterial: 138/82 mmHg\nFrequência Cardíaca: 72 bpm\nFrequência Respiratória: 16 irpm\nTemperatura: 36,2°C\nPeso: 82 kg | Altura: 1,72 m | IMC: 27,7 kg/m² (Sobrepeso)\nExame neurológico: paciente orientado em tempo e espaço, mas com dificuldade em recordar 3 palavras após 5 minutos. Mini Exame do Estado Mental não realizado formalmente.\nInspeção dos pés: pele íntegra, sem úlceras. Sensibilidade ao monofilamento preservada. Pulsos pediosos palpáveis.\nAusculta cardiopulmonar: ritmo cardíaco regular, normofrequente, sem sopros. Murmúrio vesicular fisiológico.\nJoelhos: crepitação bilateral à mobilização, sem sinais flogísticos.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente idoso (71 anos) com DM2 de longa duração (12 anos), em esquema terapêutico complexo (Metformina + Dapagliflozina + Insulina basal-bolus). HbA1c 8,3% — considerar que meta para idoso complexo é <8,0%.\nCreatinina 1,41 mg/dL — TFG estimada ~50-55 mL/min (Estágio 3A de DRC). Metformina em dose reduzida (500mg/dia) compatível com a orientação para TFG 45-60.\nAnemia significativa (Hb 8,6 g/dL) em investigação — descartar causas gastrointestinais, deficiência de ferro/B12.\nPCR muito elevada (82,71 mg/L) durante internação em fevereiro — necessita acompanhamento para verificar se normalizou.\nQueixas cognitivas relatadas pela esposa (esquecimentos progressivos) — rastreamento cognitivo formal indicado (Mini Exame do Estado Mental) para pacientes ≥65 anos com DM2.\nEpisódio de tontura posicional — avaliar hipotensão postural (neuropatia autonômica?) e risco de quedas.\nNão possui registro de fundoscopia, microalbuminúria ou avaliação cognitiva formal.\nÚltima consulta odontológica: não registrada.\nVacinação: sem registro.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 23022",
+    "campos_utilizados": {
+      "demograficos": {"Birth_Date": "1954-07-26", "Sex": "M", "Skin_Color": "Branca"},
+      "exames_selecionados": {
+        "Hemoglobina Glicada": {"valor": 8.3, "data": "2031-02-04", "unidade": "%"},
+        "Glicose": {"valor": 233, "data": "2031-02-03", "unidade": "mg/dL"},
+        "Creatinina": {"valor": 1.41, "min": 1.16, "max": 2.54, "data": "2031-02-17", "unidade": "mg/dL"},
+        "Ureia": {"valor": 50, "data": "2031-02-17", "unidade": "mg/dL"},
+        "Hemoglobina": {"valor": 8.6, "min": 8.6, "max": 14.6, "data": "2031-02-17", "unidade": "g/dL"},
+        "Potássio": {"valor": 4.3, "data": "2031-02-17", "unidade": "mEq/L"},
+        "Sódio": {"valor": 141, "data": "2031-02-17", "unidade": "mEq/L"},
+        "Proteína C-reativa": {"valor": 82.71, "data": "2031-02-17", "unidade": "mg/L"}
+      },
+      "medicamentos_selecionados": [
+        "METFORMINA COMPRIMIDO REVESTIDO 500MG — Oral",
+        "DAPAGLIFLOZINA COMPRIMIDO REVESTIDO 10MG — Oral",
+        "INSULINA GLARGINA 100UI/ML — SC (20-24 UI)",
+        "INSULINA LISPRO 100UI/ML — SC (6-8 UI)",
+        "PARACETAMOL COMPRIMIDO 750MG — Oral"
+      ],
+      "admissoes": {"total": 1, "primeira": "2031-02-03", "ultima": "2031-02-03"}
+    },
+    "notas_adaptacao_datas": "Datas do Brateca (2031) ajustadas para 2026. Tacrolimus presente no Brateca foi removido para simplificar o caso e focar na avaliação de DM2 no idoso."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca.",
+    "elementos": [
+      "Nome fictício (José Carlos Pereira)",
+      "Peso (82 kg) e Altura (1,72 m)",
+      "Histórico familiar (pai HAS+DM2, mãe falecida 80 anos)",
+      "Hábitos de vida (ex-fumante 30 maços/ano, caminhadas leves limitadas, dificuldade dietética)",
+      "Queixas cognitivas relatadas pela esposa (esquecimentos progressivos)",
+      "Episódio de tontura posicional (avaliar hipotensão postural / neuropatia autonômica)",
+      "Diagnósticos adicionais: HAS, Dislipidemia, Osteoartrose",
+      "Medicamentos adicionais: Losartana, Sinvastatina, AAS",
+      "Exame físico com avaliação cognitiva informal (dificuldade em recordar palavras)",
+      "Observação de que Mini Exame do Estado Mental NÃO foi realizado formalmente"
+    ]
+  }
+}

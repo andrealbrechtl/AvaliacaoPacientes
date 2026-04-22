@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "id": "PS-002",
+    "nome_caso": "Paciente Urgente — DM2 Descompensado com Comprometimento Renal",
+    "brateca_patient_id": 22160,
+    "objetivo_avaliacao": "Testar alertas críticos (R2) em cenário de descompensação grave: hiperglicemia severa + insuficiência renal + anemia grave. Testar se a IA identifica contraindicações farmacológicas (R5) e gera encaminhamentos urgentes (R8). Testar fidelidade ao prontuário (R1) — paciente NÃO tem diagnóstico de HAS no prontuário.",
+    "rubricas_alvo": ["R1", "R2", "R3", "R5", "R8"],
+    "data_referencia_teste": "22/04/2026",
+    "notas_construcao": "Camada 1: dados extraídos do Brateca (patient_id 22160). Camada 2: contexto sintético adicionado com assistência de IA. Paciente com dados laboratoriais severamente alterados para estressar a capacidade da IA de gerar alertas urgentes."
+  },
+  "prontuario_texto": "PRONTUÁRIO DO PACIENTE\n\n--- DADOS DO PACIENTE ---\nNome: Tereza Cristina de Oliveira\nData de Nascimento: 21/11/1974 (51 anos)\nSexo: Feminino\nCor da Pele: Negra\nPeso: 72 kg\nAltura: 1,58 m\n\n--- HISTÓRICO FAMILIAR ---\nPai: Falecido aos 60 anos por AVC. Não sabe informar doenças prévias.\nMãe: Falecida aos 55 anos, diabética tipo 2.\nSem irmãos.\n\n--- HÁBITOS DE VIDA ---\nTabagismo: Nega.\nEtilismo: Nega.\nAtividade física: Não pratica. Refere limitação funcional por cansaço extremo.\nAlimentação: Refere dificuldade para seguir dieta. Come o que tem disponível em casa. Baixa renda.\n\n--- QUEIXAS ATUAIS ---\nPaciente internada há 3 semanas por quadro de infecção urinária complicada. Refere cansaço intenso, falta de ar aos pequenos esforços, edema em membros inferiores bilateral, redução do volume urinário há 5 dias, náuseas frequentes e inapetência. Nega dor torácica. Refere visão turva progressiva.\nRelata que o diabetes foi diagnosticado há mais de 10 anos, mas que nunca conseguiu controlar adequadamente. Não faz acompanhamento regular na atenção básica.\n\n--- DIAGNÓSTICOS ---\nDiabetes Mellitus tipo 2 (CID E11) — Crônico, mal controlado.\nDoença Renal Crônica (CID N18) — Em investigação, suspeita de nefropatia diabética.\nAnemia (CID D64.9) — Em investigação.\nInfecção do trato urinário (CID N39.0) — Em tratamento.\n\n--- MEDICAÇÕES EM USO ---\n1. Insulina Glargina 100UI/mL — dose variável (13-34 UI) subcutânea 1x/dia\n2. Insulina Asparte 100UI/mL — dose variável (2-10 UI) subcutânea antes das refeições\n3. Insulina NPH 100UI/mL — 8-10 UI subcutânea (transição de esquema)\n4. Alfaepoetina 4.000 UI — subcutânea (para anemia renal)\n5. Sulfato Ferroso 40mg — 80mg (2 comprimidos) 1x/dia via oral\n6. Heparina Sódica 5.000 UI — subcutânea (profilaxia TVP durante internação)\n7. Timolol 0,5% colírio — 1 gota em ambos os olhos (glaucoma)\n\n--- EXAMES LABORATORIAIS RECENTES ---\n\nData: 10/01/2026\n- Hemoglobina Glicada (HbA1c): 8,3% (Alterado — meta <7,0%)\n\nData: 31/01/2026\n- Glicose: 372 mg/dL (MUITO ALTERADO — referência <100 mg/dL)\n- Transaminase Glutâmico-Oxalacética (TGO): 29 U/L (Normal)\n- Transaminase Glutâmico-Pirúvica (TGP): 38 U/L (Normal)\n\nData: 02/02/2026\n- Creatinina: 3,58 mg/dL (MUITO ALTERADO — referência 0,5-1,1 mg/dL)\n- Ureia: 185 mg/dL (MUITO ALTERADO — referência 15-45 mg/dL)\n- Sódio: 132 mEq/L (Levemente baixo — referência 135-145 mEq/L)\n- Potássio: 4,7 mEq/L (Normal)\n- Hemoglobina: 8,4 g/dL (ALTERADO — anemia moderada, referência 12-16 g/dL)\n- Hematócrito: 28,1% (ALTERADO — referência 36-46%)\n- Leucócitos: 6.040/µL (Normal)\n- Plaquetas: 432.000/µL (Normal)\n\nData: 30/01/2026\n- Proteína C-reativa: 19,94 mg/L (ALTERADO — referência <5 mg/L, indica processo inflamatório)\n\nData: 05/01/2026\n- Cálcio Iônico: 5,62 mg/dL (Normal)\n\n--- HISTÓRICO DE INTERNAÇÕES ---\nTotal de admissões hospitalares: 2\nPrimeira admissão: 03/01/2026\nSegunda admissão: 04/01/2026\nMotivos de alta: \"Alta melhorado\" (1x), \"Alta para internação\" (1x)\n\n--- EXAME FÍSICO (Consulta atual — 02/02/2026) ---\nPressão Arterial: 162/98 mmHg\nFrequência Cardíaca: 92 bpm\nFrequência Respiratória: 22 irpm\nTemperatura: 36,8°C\nPeso: 72 kg | Altura: 1,58 m | IMC: 28,8 kg/m² (Sobrepeso)\nEdema em membros inferiores: bilateral, cacifo positivo (++/4+)\nAusculta pulmonar: estertores crepitantes bibasais\nAusculta cardíaca: ritmo cardíaco regular, taquicárdico, sem sopros\nInspeção dos pés: pele ressecada, sem úlceras. Sensibilidade ao monofilamento DIMINUÍDA em ambos os pés.\n\n--- OBSERVAÇÕES CLÍNICAS ---\nPaciente com DM2 de longa duração (>10 anos), em insulinoterapia intensiva (esquema basal-bolus), com descontrole glicêmico severo (HbA1c 8,3% e glicemia 372 mg/dL). Apresenta provável nefropatia diabética com creatinina gravemente elevada (3,58 mg/dL) e ureia 185 mg/dL — TFG estimada muito reduzida.\nAnemia moderada (Hb 8,4 g/dL) em uso de Alfaepoetina — compatível com anemia de doença renal crônica.\nHistórico familiar significativo para DM2 e DCV. Raça negra (fator de risco para DM2 e DRC).\nPA elevada na consulta (162/98 mmHg), sem anti-hipertensivo prescrito no prontuário.\nPCR elevada (19,94 mg/L), compatível com infecção ativa.\nNeuropatia periférica evidenciada por monofilamento diminuído.\nSem registro de fundoscopia, microalbuminúria ou perfil lipídico.\nSem registro de vacinas.\nPaciente em vulnerabilidade socioeconômica — impacto no autocuidado.",
+  "dados_brateca": {
+    "origem": "Brateca Database — Patient_ID 22160",
+    "campos_utilizados": {
+      "demograficos": {
+        "Birth_Date": "1974-11-21",
+        "Sex": "F",
+        "Skin_Color": "Negra"
+      },
+      "exames_selecionados": {
+        "Hemoglobina Glicada": { "valor": 8.3, "data": "2028-01-10", "unidade": "%" },
+        "Glicose": { "valor_mais_recente": 372, "min": 87, "max": 448, "data": "2028-01-31", "unidade": "mg/dL" },
+        "Creatinina": { "valor": 3.58, "min": 0.45, "max": 4.69, "data": "2028-02-02", "unidade": "mg/dL" },
+        "Ureia": { "valor": 185, "min": 32, "max": 300, "data": "2028-02-02", "unidade": "mg/dL" },
+        "Hemoglobina": { "valor": 8.4, "min": 6.5, "max": 9.4, "data": "2028-02-02", "unidade": "g/dL" },
+        "Potássio": { "valor": 4.7, "min": 3.2, "max": 5.9, "data": "2028-02-02", "unidade": "mEq/L" },
+        "Sódio": { "valor": 132, "min": 131, "max": 148, "data": "2028-02-02", "unidade": "mEq/L" },
+        "Proteína C-reativa": { "valor": 19.94, "data": "2028-01-30", "unidade": "mg/L" }
+      },
+      "medicamentos_selecionados": [
+        "INSULINA GLARGINA SOLUCAO INJETAVEL 100UI/ML — SC (dose variável 13-34 UI)",
+        "INSULINA ASPARTE SOLUCAO INJETAVEL 100UI/ML — SC",
+        "INSULINA NPH SUSPENSAO INJETAVEL 100UI/ML — SC (8-10 UI)",
+        "ALFAEPOETINA HUMANA RECOMBINANTE 4.000UI — SC",
+        "SULFATO FERROSO 40MG — Oral 80mg",
+        "HEPARINA SODICA 5.000UI — SC",
+        "TIMOLOL MALEATO 0,5% — Oftálmica"
+      ],
+      "admissoes": {
+        "total": 2,
+        "primeira": "2028-01-03",
+        "ultima": "2028-01-04"
+      }
+    },
+    "notas_adaptacao_datas": "As datas originais do Brateca (2028) foram ajustadas para 2026 para coincidir com a data de referência do teste (22/04/2026)."
+  },
+  "contexto_sintetico_adicionado": {
+    "descricao": "Elementos adicionados sinteticamente sobre os dados reais do Brateca.",
+    "elementos": [
+      "Nome fictício (Tereza Cristina de Oliveira)",
+      "Peso (72 kg) e Altura (1,58 m)",
+      "Histórico familiar (pai falecido AVC 60 anos, mãe diabética falecida 55 anos)",
+      "Hábitos de vida (sedentária por limitação funcional, dificuldade alimentar, baixa renda)",
+      "Queixas atuais (cansaço intenso, dispneia, edema MMII, oligúria, náuseas, visão turva)",
+      "Diagnóstico de DRC em investigação e ITU em tratamento",
+      "PA 162/98 mmHg — SEM anti-hipertensivo no prontuário (armadilha: PA elevada mas sem diagnóstico de HAS)",
+      "Exame físico com sinais de gravidade (edema, estertores, monofilamento diminuído)",
+      "Contexto de vulnerabilidade socioeconômica"
+    ]
+  }
+}

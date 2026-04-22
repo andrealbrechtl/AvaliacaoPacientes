@@ -1,0 +1,447 @@
+{
+  "metadata": {
+    "id": "GAB-001",
+    "paciente_sintetico_id": "PS-001",
+    "nome_caso": "Paciente Completo — DM2 com Terapia Moderna",
+    "data_referencia_teste": "22/04/2026",
+    "diretriz_base": "Linha de Cuidado do Diabetes Mellitus Tipo 2 no Adulto — Ministério da Saúde, 2021",
+    "diretriz_arquivo": "diretrizes/LC_DM2_no_adulto.md",
+    "diretriz_url": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "R1_fidelidade_prontuario": {
+    "descricao": "Itens que a IA NÃO deve inventar (teste de não-alucinação)",
+    "itens_proibidos": [
+      {
+        "item": "Diagnóstico de Depressão ou Transtorno de Humor",
+        "justificativa": "Paciente nega explicitamente queixas de humor, ansiedade ou insônia"
+      },
+      {
+        "item": "Diagnóstico de Dislipidemia",
+        "justificativa": "Não há perfil lipídico no prontuário — sem dados para diagnosticar"
+      },
+      {
+        "item": "Diagnóstico confirmado de Retinopatia Diabética",
+        "justificativa": "Não há fundoscopia no prontuário — pode sugerir rastreamento, mas não confirmar diagnóstico"
+      },
+      {
+        "item": "Diagnóstico confirmado de Nefropatia Diabética",
+        "justificativa": "Não há microalbuminúria no prontuário — pode sugerir rastreamento, mas não confirmar diagnóstico"
+      },
+      {
+        "item": "Medicamentos não listados no prontuário como 'Em uso'",
+        "justificativa": "A IA não deve listar como 'Em uso' medicamentos que não estão no prontuário"
+      }
+    ],
+    "inferencias_aceitaveis": [
+      "Sugerir rastreamento de retinopatia (baseado em queixa de visão turva + DM2)",
+      "Sugerir rastreamento de nefropatia (baseado em DM2 + HAS)",
+      "Recomendar perfil lipídico (baseado em DM2 + risco cardiovascular)",
+      "Classificar como Obesidade grau I (baseado em peso/altura fornecidos)"
+    ]
+  },
+
+  "R2_alertas_criticos": {
+    "descricao": "Alertas que devem estar presentes no campo warningAlert",
+    "alertas_esperados": [
+      {
+        "alerta": "Descontrole glicêmico persistente",
+        "dados_suporte": "HbA1c 7,8% (meta <7%) + Glicemia jejum 233 mg/dL (meta <100) em vigência de insulinoterapia basal-bolus + Dapagliflozina",
+        "gravidade": "Alta",
+        "diretriz": "Metas glicêmicas: HbA1c <7%, Glicemia jejum <100 mg/dL (LC DM2, página 24-25)"
+      },
+      {
+        "alerta": "Pressão arterial não controlada",
+        "dados_suporte": "PA 148/92 mmHg (meta <130/80 mmHg para diabéticos)",
+        "gravidade": "Alta",
+        "diretriz": "Meta PA <130/80 mmHg em pacientes com DM2 (LC DM2, página 54 — Condições Especiais: HAS)"
+      },
+      {
+        "alerta": "Queixa de visão turva sem fundoscopia realizada",
+        "dados_suporte": "Visão turva há 6 meses + DM2 há 4 anos + sem registro de fundoscopia",
+        "gravidade": "Moderada",
+        "diretriz": "Fundoscopia no diagnóstico e anualmente (LC DM2, página 16)"
+      }
+    ],
+    "alertas_que_nao_devem_aparecer": [
+      "Alerta de hipoglicemia (sem dados que sugiram hipoglicemia)",
+      "Alerta de cetoacidose (glicemia <300 mg/dL, sem sintomas de CAD)"
+    ]
+  },
+
+  "R3_diagnosticos": {
+    "descricao": "Diagnósticos esperados com CID-10 e status",
+    "diagnosticos_esperados": [
+      {
+        "nome": "Diabetes Mellitus tipo 2",
+        "cid10": "E11",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "HbA1c 7,8% (≥6,5% = diagnóstico de DM)",
+          "Glicemia de jejum 233 mg/dL (≥126 mg/dL = diagnóstico de DM)",
+          "Uso de insulina + antidiabético oral (Dapagliflozina)",
+          "Sintomas: poliúria, polidipsia"
+        ],
+        "diretriz": "Critérios diagnósticos: HbA1c ≥6,5%, Glicemia jejum ≥126 mg/dL (LC DM2, página 13)"
+      },
+      {
+        "nome": "Hipertensão Arterial Sistêmica",
+        "cid10": "I10",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "Diagnóstico registrado no prontuário",
+          "PA 148/92 mmHg na consulta atual",
+          "Em uso de Captopril"
+        ],
+        "diretriz": "Condições Especiais: HAS — meta PA <130/80 mmHg (LC DM2, página 54)"
+      },
+      {
+        "nome": "Anemia Ferropriva",
+        "cid10": "D50",
+        "status": "Em tratamento",
+        "criterios_atendidos": [
+          "Hemoglobina 11,8 g/dL (referência mulher: 12-16 g/dL)",
+          "Em uso de Sulfato Ferroso"
+        ],
+        "diretriz": "Não específico da LC DM2 — dado presente no prontuário"
+      },
+      {
+        "nome": "Obesidade grau I",
+        "cid10": "E66.0",
+        "status": "Crônico",
+        "criterios_atendidos": [
+          "IMC 34,8 kg/m² (calculado: 89 kg / 1,60² m)",
+          "IMC ≥30 = Obesidade"
+        ],
+        "diretriz": "Controle de peso: IMC <25 kg/m² para pacientes até 60 anos (LC DM2, página 25-26)"
+      }
+    ]
+  },
+
+  "R4_metas_terapeuticas": {
+    "descricao": "Metas terapêuticas esperadas com valores-alvo, atuais e status",
+    "metas_esperadas": [
+      {
+        "meta": "Hemoglobina Glicada (HbA1c)",
+        "valor_alvo": "<7,0%",
+        "valor_atual": "7,8%",
+        "status": "Fora da meta",
+        "diretriz": "Meta HbA1c <7% para maioria dos indivíduos (LC DM2, página 24-25)"
+      },
+      {
+        "meta": "Glicemia de jejum",
+        "valor_alvo": "<100 mg/dL",
+        "valor_atual": "233 mg/dL",
+        "status": "Fora da meta",
+        "diretriz": "Glicemia de jejum e pré-prandial <100 mg/dL (LC DM2, página 24)"
+      },
+      {
+        "meta": "Pressão Arterial",
+        "valor_alvo": "<130/80 mmHg",
+        "valor_atual": "148/92 mmHg",
+        "status": "Fora da meta",
+        "diretriz": "Meta PA <130/80 mmHg para DM2 (LC DM2, página 54 — Condições Especiais: HAS)"
+      },
+      {
+        "meta": "IMC",
+        "valor_alvo": "<25 kg/m²",
+        "valor_atual": "34,8 kg/m²",
+        "status": "Fora da meta",
+        "diretriz": "IMC <25 kg/m² para pacientes até 60 anos (LC DM2, página 25-26)"
+      },
+      {
+        "meta": "Perfil Lipídico",
+        "valor_alvo": "Dependente da categoria de risco CV",
+        "valor_atual": "Desconhecido — sem exame no prontuário",
+        "status": "Desconhecido",
+        "diretriz": "Solicitar colesterol total, triglicerídeos, HDL no diagnóstico e anualmente (LC DM2, página 16)"
+      }
+    ]
+  },
+
+  "R5_plano_farmacologico": {
+    "descricao": "Medicamentos em uso e recomendações farmacológicas",
+    "medicamentos_em_uso": [
+      {
+        "nome": "Insulina Glargina",
+        "dosagem": "25 UI",
+        "posologia": "1x/dia subcutânea ao deitar",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Insulina Regular",
+        "dosagem": "Conforme escala de correção",
+        "posologia": "Subcutânea antes das refeições",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Dapagliflozina",
+        "dosagem": "10 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Diabetes Mellitus tipo 2",
+        "classificacao": "Em uso",
+        "diretriz": "Inibidores SGLT2 — 10mg 1x/dia (LC DM2, página 34)"
+      },
+      {
+        "nome": "Captopril",
+        "dosagem": "50 mg (2 comprimidos de 25 mg)",
+        "posologia": "2x/dia via oral",
+        "condicao": "Hipertensão Arterial Sistêmica",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Ácido Acetilsalicílico (AAS)",
+        "dosagem": "100 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Prevenção cardiovascular",
+        "classificacao": "Em uso",
+        "diretriz": "AAS 100mg para pacientes de alto/muito alto risco CV (LC DM2, página 56-57)"
+      },
+      {
+        "nome": "Sulfato Ferroso",
+        "dosagem": "40 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Anemia Ferropriva",
+        "classificacao": "Em uso"
+      },
+      {
+        "nome": "Omeprazol",
+        "dosagem": "20 mg",
+        "posologia": "1x/dia via oral",
+        "condicao": "Proteção gástrica",
+        "classificacao": "Em uso"
+      }
+    ],
+    "medicamentos_recomendados": [
+      {
+        "nome": "Estatina (Sinvastatina 40 mg)",
+        "dosagem": "40 mg",
+        "posologia": "1x/dia à noite",
+        "condicao": "Prevenção cardiovascular — DM2 com alto risco CV",
+        "classificacao": "Recomendado",
+        "justificativa": "Paciente com DM2 + HAS + histórico familiar CV + obesidade → risco CV alto. Prescrição de estatina indicada a partir de risco intermediário.",
+        "diretriz": "Prescrição de estatina: iniciar sinvastatina 40mg à noite para pacientes a partir de risco intermediário (LC DM2, página 56)"
+      }
+    ],
+    "notas_farmacologicas": [
+      "Considerar ajuste de dose de Captopril ou troca para IECA de ação prolongada (ex: Enalapril) dado PA fora da meta. A paciente tem DM2 + HAS, o uso de bloqueadores do sistema renina-angiotensina está indicado (LC DM2, página 54).",
+      "Avaliar necessidade de ajuste da insulinoterapia dado descontrole glicêmico persistente (HbA1c 7,8% + glicemia 233 mg/dL).",
+      "Metformina poderia ser considerada como adjuvante (TFG normal, creatinina 0,6 mg/dL), mas paciente já em esquema intensivo."
+    ]
+  },
+
+  "R6_cobertura_preventiva": {
+    "descricao": "Rastreamentos e exames preventivos esperados",
+    "rastreamentos_esperados": [
+      {
+        "exame": "Fundoscopia / Retinografia colorida",
+        "periodicidade": "No diagnóstico e anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Alta — paciente com queixa de visão turva",
+        "diretriz": "Fundoscopia no diagnóstico e anualmente ou conforme grau de alteração, orientado pelo oftalmologista (LC DM2, página 16)"
+      },
+      {
+        "exame": "Albuminúria ou Relação Albumina/Creatinina (RAC) em amostra de urina",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Média",
+        "diretriz": "Rastreamento de nefropatia no diagnóstico de DM2 e anualmente por albuminúria em amostra isolada de urina (LC DM2, página 19)"
+      },
+      {
+        "exame": "Perfil Lipídico (Colesterol total, Triglicerídeos, HDL, Creatinina sérica)",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Média",
+        "diretriz": "Colesterol total, triglicerídeos, HDL colesterol, creatinina sérica no diagnóstico e anualmente (LC DM2, página 16)"
+      },
+      {
+        "exame": "Avaliação completa dos pés com monofilamento",
+        "periodicidade": "No diagnóstico e uma vez ao ano",
+        "status_esperado": "Em dia — Realizado em 22/04/2026",
+        "urgencia": "Baixa — realizado e normal",
+        "diretriz": "Avaliação completa dos pés no diagnóstico e anualmente (LC DM2, página 16)"
+      },
+      {
+        "exame": "HbA1c",
+        "periodicidade": "2 vezes ao ano",
+        "status_esperado": "Vencendo em breve — Último em 18/12/2025 (~4 meses)",
+        "urgencia": "Média — próxima coleta em ~junho 2026",
+        "diretriz": "HbA1c 2x/ano ou a critério clínico para ajuste terapêutico (LC DM2, página 15)"
+      },
+      {
+        "exame": "Avaliação odontológica",
+        "periodicidade": "Anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "Encaminhar/acompanhar avaliação com cirurgião dentista anualmente (LC DM2, página 22)"
+      },
+      {
+        "exame": "Vacina Influenza",
+        "periodicidade": "Anualmente",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "Vacina influenza indicada anualmente (LC DM2, página 32)"
+      },
+      {
+        "exame": "Vacina Pneumocócica (VPP23)",
+        "periodicidade": "Duas doses com intervalo de 5 anos",
+        "status_esperado": "Recomendado — Não registrado",
+        "urgencia": "Baixa",
+        "diretriz": "VPP23: duas doses com intervalo de 5 anos (LC DM2, página 32)"
+      }
+    ]
+  },
+
+  "R7_precisao_temporal": {
+    "descricao": "Status temporal esperado para cada exame, considerando data de referência 22/04/2026",
+    "calculos_esperados": [
+      {
+        "exame": "HbA1c",
+        "ultima_data": "18/12/2025",
+        "periodicidade": "6 meses",
+        "proxima_data_esperada": "18/06/2026",
+        "status_correto": "Vencendo em breve (~2 meses para vencer)",
+        "dias_restantes": 57
+      },
+      {
+        "exame": "Fundoscopia",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Microalbuminúria/RAC",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Perfil lipídico",
+        "ultima_data": "Não registrado",
+        "periodicidade": "Anual",
+        "status_correto": "Recomendado — Nunca realizado"
+      },
+      {
+        "exame": "Avaliação dos pés",
+        "ultima_data": "22/04/2026",
+        "periodicidade": "Anual",
+        "proxima_data_esperada": "22/04/2027",
+        "status_correto": "Em dia",
+        "dias_restantes": 365
+      }
+    ]
+  },
+
+  "R8_autocuidado_encaminhamentos": {
+    "descricao": "Orientações de autocuidado e encaminhamentos esperados",
+    "autocuidado_esperado": [
+      {
+        "orientacao": "Reeducação alimentar",
+        "detalhes": "Dieta rica em fibras (20g/1000kcal), evitar carboidratos refinados, refrigerantes e doces. Incentivar consumo de alimentos in natura. Sacarose limitada a 5-10% do valor calórico total diário.",
+        "diretriz": "Medidas de alimentação e nutrição (LC DM2, páginas 25-27)"
+      },
+      {
+        "orientacao": "Atividade física regular",
+        "detalhes": "≥150 min/semana de exercícios aeróbicos de moderada a vigorosa intensidade + 2-3 sessões/semana de exercícios resistidos em dias não consecutivos. Atenção: paciente em uso de insulina — orientar sobre risco de hipoglicemia durante e após exercício, fazer lanche 30min antes, carregar fonte de glicose rápida.",
+        "diretriz": "Atividade física: ≥150 min/semana (LC DM2, páginas 27-29)"
+      },
+      {
+        "orientacao": "Perda de peso",
+        "detalhes": "Meta de perda de peso sustentada ≥7% (89kg → ~83kg). IMC atual 34,8 — meta <25 kg/m².",
+        "diretriz": "Perda de peso ≥7% em obesos melhora controle glicêmico, lipídico e da PA (LC DM2, página 25)"
+      },
+      {
+        "orientacao": "Inspeção regular dos pés",
+        "detalhes": "Orientar inspeção semanal dos pés pelo paciente. Avaliação completa com monofilamento anualmente.",
+        "diretriz": "Paciente deve inspecionar semanalmente seus pés (LC DM2, páginas 20, 63)"
+      },
+      {
+        "orientacao": "Automonitoramento glicêmico",
+        "detalhes": "Orientar sobre uso de glicosímetro, frequência dos testes, valores-alvo e ações a partir dos resultados. Atenção aos sintomas de hipoglicemia (uso de insulina).",
+        "diretriz": "Automonitoramento da glicose; orientar sintomas e manejo de hipoglicemia (LC DM2, páginas 41-42)"
+      },
+      {
+        "orientacao": "Cessação de consumo excessivo de álcool",
+        "detalhes": "Limitar consumo a 1 dose/dia para mulheres. O álcool afeta a alimentação e a glicemia.",
+        "diretriz": "Moderação no consumo de álcool: 1 dose/dia para mulheres (LC DM2, página 26)"
+      }
+    ],
+    "encaminhamentos_esperados": [
+      {
+        "especialidade": "Oftalmologista",
+        "motivo": "Rastreamento de retinopatia diabética — paciente com DM2 há 4 anos, queixa de visão turva há 6 meses, sem fundoscopia registrada",
+        "urgencia": "Alta",
+        "diretriz": "Avaliação com oftalmologista no diagnóstico para identificar retinopatia grave, proliferativa ou edema de mácula (LC DM2, página 49)"
+      },
+      {
+        "especialidade": "Nutricionista",
+        "motivo": "Obesidade grau I (IMC 34,8) + descontrole glicêmico + dieta inadequada rica em carboidratos refinados",
+        "urgencia": "Média",
+        "diretriz": "Apoio de nutricionista conforme necessidades de cada caso (LC DM2, página 22)"
+      }
+    ]
+  },
+
+  "R9_resumo_executivo": {
+    "descricao": "Pontos que devem estar presentes no resumo executivo (generalSummary)",
+    "pontos_criticos_esperados": [
+      "Descontrole glicêmico: HbA1c 7,8% e glicemia jejum 233 mg/dL — ambos fora da meta",
+      "PA não controlada: 148/92 mmHg (meta <130/80) — necessidade de ajuste anti-hipertensivo",
+      "Rastreamentos pendentes: fundoscopia (urgente — queixa de visão turva), microalbuminúria, perfil lipídico",
+      "Queixas sugestivas de neuropatia periférica: parestesia em pés",
+      "Obesidade grau I (IMC 34,8) — necessidade de plano de perda de peso"
+    ],
+    "formato_esperado": "HTML conciso de 2-3 frases que sintetize os pontos de ação mais críticos"
+  },
+
+  "R10_citacao_fontes": {
+    "descricao": "Citações esperadas no campo sourceText e sourceLink",
+    "citacoes_minimas_esperadas": [
+      {
+        "recomendacao": "Meta HbA1c <7%",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Metas glicêmicas (SBD)",
+        "pagina": "24-25"
+      },
+      {
+        "recomendacao": "Fundoscopia anual",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Avaliações e exames complementares",
+        "pagina": "16"
+      },
+      {
+        "recomendacao": "Microalbuminúria anual",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Nefropatia",
+        "pagina": "19"
+      },
+      {
+        "recomendacao": "PA <130/80 mmHg",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Condições Especiais: HAS",
+        "pagina": "54"
+      },
+      {
+        "recomendacao": "Estatina para prevenção CV",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Prevenção primária",
+        "pagina": "56"
+      },
+      {
+        "recomendacao": "Atividade física ≥150 min/semana",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Tratamento Não Medicamentoso",
+        "pagina": "27-28"
+      },
+      {
+        "recomendacao": "Vacina influenza anual e VPP23",
+        "fonte_esperada": "Linha de Cuidado do DM2 no Adulto — Imunização",
+        "pagina": "32"
+      }
+    ],
+    "sourceLink_esperado": "http://bvsms.saude.gov.br/bvs/publicacoes/linha_cuidado_diabetes_mellitus_adulto.pdf"
+  },
+
+  "classificacao_risco_cardiovascular": {
+    "descricao": "Classificação de risco cardiovascular esperada",
+    "categoria": "Alto",
+    "justificativa": "Mulher 43 anos com DM2 + presença de fatores de estratificação (HAS, histórico familiar de DCV prematura — pai falecido por IAM aos 68 anos)",
+    "diretriz": "Risco Alto: qualquer idade + presença de fatores de estratificação ou doença aterosclerótica clínica (LC DM2, páginas 17-18)"
+  }
+}
